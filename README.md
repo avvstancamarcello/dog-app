@@ -10,3 +10,6 @@
 5. 🚨 **Allerta Smarrimenti:** Rete di soccorso e ricongiungimento tempestivo geolocalizzata nel raggio dell'isolato.
 
 🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
+
+### Installazione e uso offline
+DogApp può essere aggiunta alla schermata iniziale dal menu del browser su un dispositivo compatibile. Dopo la prima visita online, la pagina e le note salvate nel browser sono disponibili anche offline. La mappa e i suoi dati esterni richiedono una connessione; font e altri contenuti esterni potrebbero non essere disponibili offline. L'installazione e il funzionamento offline richiedono HTTPS o localhost.
