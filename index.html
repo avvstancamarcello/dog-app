@@ -1015,7 +1015,10 @@
       try {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         const { data } = await sb.auth.getSession();
-        if (!data.session) await sb.auth.signInAnonymously();
+        if (!data.session) {
+          const { error } = await sb.auth.signInAnonymously();
+          if (error) throw error;
+        }
       } catch (err) {
         console.error('Database condiviso non disponibile:', err);
         sb = null;
@@ -1126,7 +1129,7 @@
           p_microchip: document.getElementById('checkin-chip').value.trim(),
           p_email: document.getElementById('checkin-email').value.trim()
         });
-        if (error) { alert('Registrazione non riuscita. Riprova.'); return; }
+        if (error) { console.error(error); alert('Registrazione non riuscita: ' + (error.message || 'errore sconosciuto')); return; }
         addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
         alert(`Cane registrato. Conserva il tuo PIN: ${data[0].pin}\nServe per modificare la residenza da un altro dispositivo.`);
         renderPetGallery();
