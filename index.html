@@ -25,9 +25,9 @@
       --primary-light: #fef3c7;
       --accent: #d97706;
       --bg: #d6b38d;
-      --card-bg: #fffaf3;
-      --text: #2d211b;
-      --text-muted: #514035;
+      --card-bg: #f3e2b3;
+      --text: #4a2c14;
+      --text-muted: #5c3a1e;
       --border: #80634d;
       --danger: #b42318;
       --danger-light: #fee2e2;
@@ -79,7 +79,7 @@
     .nav-bar {
       position: sticky;
       bottom: 0;
-      background: #ffffff;
+      background: var(--card-bg);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -139,13 +139,13 @@
 
     /* Prologo Box */
     .prologue-box {
-      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      background: var(--card-bg);
       border-left: 4px solid var(--accent);
       padding: 14px 16px;
       border-radius: 8px;
       font-style: italic;
       font-size: 1rem;
-      color: #78350f;
+      color: var(--text);
       margin-bottom: 16px;
     }
 
@@ -181,12 +181,12 @@
     
     .balloon {
       position: relative;
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: 14px;
       padding: 12px 16px;
       border: 2px solid var(--primary);
       font-size: 1rem;
-      color: #292524;
+      color: var(--text);
       line-height: 1.6;
       box-shadow: var(--shadow-sm);
     }
@@ -236,7 +236,7 @@
       border-radius: 10px;
       font-family: inherit;
       font-size: 1rem;
-      background: #ffffff;
+      background: var(--card-bg);
       color: var(--text);
     }
     .form-control:focus, select:focus, textarea:focus {
@@ -353,7 +353,7 @@
     }
     .modal.active { display: flex; }
     .modal-content {
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: var(--radius);
       width: 100%;
       max-width: 480px;
@@ -510,7 +510,7 @@
 
     <!-- TAB 4: SOS ANIMALI SMARRITI -->
     <div id="tab-sos" class="tab-content">
-      <div class="card" style="border-left: 4px solid var(--danger); background: #fff5f5;">
+      <div class="card" style="border-left: 4px solid var(--danger); background: var(--card-bg);">
         <h4 style="color: var(--danger); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px;">🚨 Radar SOS Smarrimento</h4>
         <p style="font-size: 1rem; color: #7f1d1d; margin-bottom: 12px;">
           Lancia un allarme istantaneo ai vicini dell'isolato con foto e coordinate dell'ultimo avvistamento.
