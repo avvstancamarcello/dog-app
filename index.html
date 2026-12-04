@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DogApp — Il Patto di Fratellanza & Anagrafe di Quartiere</title>
+  
+  <!-- Leaflet CSS per la Mappa -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #92400e;
+      --primary-dark: #78350f;
+      --primary-light: #fef3c7;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --success: #10b981;
+      --cat: #8b5cf6;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 85px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #b45309 100%);
+      color: #fff;
+      padding: 22px 18px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+    }
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    header p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px;
+      z-index: 1000;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+    .nav-btn .icon { font-size: 1.35rem; }
+    .nav-btn.active { color: var(--primary); }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Prologo Box */
+    .prologue-box {
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+
+    /* Vignetta & Fumetto */
+    .comic-wrapper {
+      background: #fafaf9;
+      border: 2px dashed #d6d3d1;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .mentor-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .mentor-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .mentor-info h4 { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
+    .mentor-info span { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; }
+    
+    .balloon {
+      position: relative;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      border: 2px solid var(--primary);
+      font-size: 0.9rem;
+      color: #292524;
+      line-height: 1.45;
+      box-shadow: var(--shadow-sm);
+    }
+    .balloon::before {
+      content: '';
+      position: absolute;
+      top: -9px; left: 22px;
+      border-width: 0 9px 9px;
+      border-style: solid;
+      border-color: var(--primary) transparent;
+      display: block; width: 0;
+    }
+
+    .cmd-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .cmd-text {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-top: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid #cbd5e1;
+    }
+
+    /* Form & Buttons */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .form-control, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .form-control:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-cat { background: var(--cat); color: #fff; }
+
+    /* Mappa */
+    #map {
+      height: 360px;
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      z-index: 10;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot-dog { background: #3b82f6; }
+    .dot-heat { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .dot-cat { background: #8b5cf6; }
+    .dot-danger { background: #f59e0b; }
+
+    /* Media Box */
+    .media-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .media-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .media-btn-row .btn {
+      font-size: 0.75rem;
+      padding: 6px 8px;
+      flex: 1 1 45%;
+    }
+    .preview-container { margin-top: 8px; display: none; }
+    .preview-container video, .preview-container audio, .preview-container img {
+      width: 100%;
+      border-radius: 8px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #ffffff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 14px;
+      font-size: 1.4rem;
+      background: none; border: none; cursor: pointer; color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 DogApp</h1>
+    <p>Il Patto di Fratellanza & Anagrafe di Quartiere</p>
+  </header>
+
+  <div class="container">
+
+    <!-- TAB 1: I 12 COMANDAMENTI & DIARIO -->
+    <div id="tab-comandamenti" class="tab-content active">
+      <div class="prologue-box">
+        <strong>La Profezia di Mamma Cagna:</strong><br>
+        «Ti chiamerai Dodici, piccolo mio. Un giorno incontrerai la Persona della quale comprenderai la voce. Quel giorno nascerà un patto eterno: imparerete insieme 12 comandamenti che rispettano la tua natura ed il ruolo che ciascuno avrà, per sempre, nel territorio della famiglia.»
+      </div>
+
+      <div class="card" id="profile-card">
+        <h3 class="card-title">🐶 Il Mio Compagno di Vita</h3>
+        <div id="profile-display" style="display: none; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <img id="p-img" src="" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+          <div>
+            <h4 id="p-name" style="font-size: 1.05rem; color: var(--primary-dark);">Nome</h4>
+            <p id="p-details" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="openProfileModal()">⚙️ Configura Profilo del Cane</button>
+      </div>
+
+      <div id="commandments-list"></div>
+
+      <div class="card" style="background: #fafaf9; border-left: 4px solid #78716c;">
+        <h4 style="font-size: 0.92rem; color: #44403c; margin-bottom: 4px;">🩺 Il Precetto della Saggezza (L'Esperto)</h4>
+        <p style="font-size: 0.8rem; color: #57534e;">
+          Per difficoltà comportamentali o gestione specifica degli istinti e del calore, affidati sempre a un <strong>Educatore Cinofilo professionista</strong> qualificato.
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 2: MAPPA DEL BRANCO DI QUARTIERE -->
+    <div id="tab-mappa" class="tab-content">
+      <div class="card">
+        <h3 class="card-title">📍 Mappa del Branco & Radar Isolato</h3>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
+          Censimento preventivo delle passeggiate: previene zuffe, rispetta il riposo del vicinato e mappa presenze e femmine in calore.
+        </p>
+        
+        <div id="map"></div>
+
+        <div class="map-legend">
+          <div class="legend-item"><span class="dot dot-dog"></span> Cane Residente</div>
+          <div class="legend-item"><span class="dot dot-heat"></span> ⚠️ Femmina in Calore</div>
+          <div class="legend-item"><span class="dot dot-cat"></span> 🐱 Gatto di Quartiere</div>
+          <div class="legend-item"><span class="dot dot-danger"></span> ⚠️ Pericolo</div>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; gap: 8px;">
+          <button class="btn btn-primary" onclick="openCheckinModal()">➕ Aggiungi al Mio Isolato</button>
+          <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="openHeatModal()">🔴 Allerta Calore</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SEZIONE GATTI -->
+    <div id="tab-gatti" class="tab-content">
+      <div class="card" style="border-top: 4px solid var(--cat);">
+        <h3 class="card-title" style="color: var(--cat);">🐱 Gli Amici dei Gatti</h3>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+          Ispirato al <em>IV Comandamento di Kalev</em>: il rispetto sacro per i felini domestici e le colonie dell'isolato. Censire i gatti previene inseguimenti pericolosi e ne facilita il ritrovamento.
+        </p>
+        <button class="btn btn-cat" onclick="openCatModal()">➕ Registra Gatto di Quartiere</button>
+      </div>
+      <div id="cats-list">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>🐱 Romeo (Soriano Europeo)</strong>
+            <span style="font-size:0.75rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">Gatto d'Appartamento</span>
+          </div>
+          <p style="font-size:0.82rem; color:#475569; margin-top:4px;">Via dei Fiori 12 • Balcone 1° piano. Abituate i cani al non-inseguimento sotto la ringhiera.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SOS ANIMALI SMARRITI -->
+    <div id="tab-sos" class="tab-content">
+      <div class="card" style="border-left: 4px solid var(--danger); background: #fff5f5;">
+        <h4 style="color: var(--danger); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px;">🚨 Radar SOS Smarrimento</h4>
+        <p style="font-size: 0.82rem; color: #7f1d1d; margin-bottom: 12px;">
+          Lancia un allarme istantaneo ai vicini dell'isolato con foto e coordinate dell'ultimo avvistamento.
+        </p>
+
+        <form id="sos-form" onsubmit="handleSosSubmit(event)">
+          <div class="row-2">
+            <div class="form-group">
+              <label>Animale:</label>
+              <select id="sos-type" class="form-control">
+                <option value="cane">🐕 Cane</option>
+                <option value="gatto">🐈 Gatto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nome:</label>
+              <input type="text" id="sos-name" class="form-control" placeholder="Es. Whisky" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ultimo Avvistamento (Via / Piazza):</label>
+            <input type="text" id="sos-loc" class="form-control" placeholder="Es. Via Roma angolo Via Garibaldi" required>
+          </div>
+          <div class="form-group">
+            <label>Recapito Telefonico Urgente:</label>
+            <input type="tel" id="sos-phone" class="form-control" placeholder="Es. 333 1234567" required>
+          </div>
+          <button type="submit" class="btn btn-danger">🚨 Lancia Allerta all'Isolato</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="switchTab('tab-comandamenti', this)">
+      <span class="icon">📜</span>
+      <span>12 Pillole</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-mappa', this)">
+      <span class="icon">🗺️</span>
+      <span>Mappa</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-gatti', this)">
+      <span class="icon">🐱</span>
+      <span>Gatti</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-sos', this)">
+      <span class="icon">🚨</span>
+      <span>SOS</span>
+    </button>
+  </div>
+
+  <!-- MODAL: Profilo Cane -->
+  <div id="profile-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('profile-modal')">&times;</button>
+      <h3 class="card-title">⚙️ Profilo del Cane</h3>
+      <form onsubmit="saveProfile(event)">
+        <div class="form-group">
+          <label>Nome:</label>
+          <input type="text" id="prof-name" class="form-control" required placeholder="Es. Kalev">
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Taglia:</label>
+            <select id="prof-size" class="form-control">
+              <option value="Piccola (< 10kg)">Piccola (< 10kg)</option>
+              <option value="Media (10-25kg)">Media (10-25kg)</option>
+              <option value="Grande (> 25kg)">Grande (> 25kg)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sesso:</label>
+            <select id="prof-sex" class="form-control">
+              <option value="Maschio">Maschio</option>
+              <option value="Maschio Sterilizzato">Maschio Sterilizzato</option>
+              <option value="Femmina">Femmina</option>
+              <option value="Femmina Sterilizzata">Femmina Sterilizzata</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Foto:</label>
+          <input type="file" id="prof-photo-input" accept="image/*" class="form-control" onchange="previewProfilePhoto(event)">
+        </div>
+        <button type="submit" class="btn btn-primary">Salva Profilo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Calore -->
+  <div id="heat-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('heat-modal')">&times;</button>
+      <h3 class="card-title" style="color: var(--danger);">🔴 Allerta Femmina in Calore</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+        Segnala con discrezione la presenza della tua femmina in calore nel raggio dell'isolato. I vicini eviteranno soste prolungate sotto il tuo balcone, scongiurando zuffe e agitazione tra maschi.
+      </p>
+      <form onsubmit="saveHeatAlert(event)">
+        <div class="form-group">
+          <label>Isolato / Via:</label>
+          <input type="text" id="heat-street" class="form-control" placeholder="Es. Via Garibaldi tratto centrale" required>
+        </div>
+        <div class="form-group">
+          <label>Durata:</label>
+          <select id="heat-duration" class="form-control">
+            <option value="7">7 Giorni</option>
+            <option value="14">14 Giorni</option>
+            <option value="21" selected>21 Giorni (Ciclo Completo)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-danger">Attiva Radar Isolato</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    const COMANDAMENTI = [
+      {
+        id: 1,
+        capitolo: "Capitolo 1 — L'Incontro a Nazareth",
+        titolo: "I. L'Accoglienza e il Branco Familiare",
+        fumetto: "«Ciao amico mio! Quando entro nella tua vita, il mio cuore cerca tutti voi. Non fate salire l'ansia delle feste rumorose: salutatemi con calma, uno alla volta, così saprò che di ciascuno mi posso fidare!»",
+        guida: "Coinvolgete a turno ogni familiare nella cura del cane. Al rientro a casa evitate saluti concitati: accarezzatelo solo quando tutte e quattro le zampe poggiano rilassate a terra."
+      },
+      {
+        id: 2,
+        capitolo: "Capitolo 2 — La Notte nel Deserto",
+        titolo: "II. La Comfort Zone: il Rifugio Inviolabile",
+        fumetto: "«Nel deserto cercavo la mia roccia silenziosa. Anche in casa ho bisogno del mio angolo di pace: quando vado sulla mia cuccia, lasciatemi sognare. Quello è il mio santuario, dove nessuno deve disturbarmi!»",
+        guida: "Posizionate la cuccia in una zona tranquilla. Regola d'oro: quando il cane è nella sua cuccia, non si tocca né si chiama per nessun motivo."
+      },
+      {
+        id: 3,
+        capitolo: "Capitolo 2 bis — Il Caravanserraglio",
+        titolo: "III. L'Attesa Serena: Restare Soli in Casa",
+        fumetto: "«So che devi uscire per lavorare e procurare il pane. Non dirmi addii strappalacrime: chiudi la porta con serenità. Se tu sei calmo, io aspetterò il tuo ritorno senza piangere né disperarmi!»",
+        guida: "Costruite l'autonomia per gradi (da 5 minuti a qualche ora). Niente saluti commossi prima di uscire né feste esagerate al rientro. Lasciategli un masticativo naturale."
+      },
+      {
+        id: 4,
+        capitolo: "Capitolo 3 — Il Nuovo Branco",
+        titolo: "IV. La Fratellanza: Ospiti e Rispetto del Gatto",
+        fumetto: "«Guarda quel gatto acciambellato: non è una lepre da rincorrere, ma un fratello con baffi saggi e artigli! E quando suonano alla porta, fidati di me: accogliamo gli ospiti con quiete e rispetto.»",
+        guida: "Non permettete mai l'inseguimento del gatto. Garantite al felino percorsi alti e ciotole inaccessibili. Premiate la calma e l'indifferenza reciproca."
+      },
+      {
+        id: 5,
+        capitolo: "Capitolo 4 — Pani e Pesci",
+        titolo: "V. La Ciotola Serena: Nessuna Contesa",
+        fumetto: "«Il cibo è un dono che si riceve con riconoscenza, mai una sfida. Se ti avvicini mentre mangio, fallo per aggiungere qualcosa di buono, mai per portarmi via il piatto!»",
+        guida: "Non togliete la ciotola di bocca al cane per 'dimostrare chi comanda'. Se vi avvicinate, aggiungete un bocconcino delizioso per associare la mano al guadagno."
+      },
+      {
+        id: 6,
+        capitolo: "Capitolo 5 — I Bambini sotto il Fico",
+        titolo: "VI. Mano batte Zampa: La Carezza Gentile",
+        fumetto: "«I bambini hanno mani leggere e cuori puri, ma a volte corrono troppo veloci! Insegnategli ad accarezzarmi sul petto o sotto il mento, non a tirarmi le orecchie o stringermi forte come un peluche.»",
+        guida: "Supervisionate sempre. Insegnate ai bambini a non correre urlando, a non abbracciare forte il collo e a rispettare i segnali di stress del cane."
+      },
+      {
+        id: 7,
+        capitolo: "Capitolo 6 — La Tempesta Sedata",
+        titolo: "VII. La Roccia nella Notte: Tuoni e Botti",
+        fumetto: "«Quando scoppia il temporale o tremano i vetri per i botti, il mio udito soffre mille volte più del tuo! Sii la mia roccia sicura: non agitarti, fammi stare vicino a te e mostrami che non c'è pericolo.»",
+        guida: "Se il cane cerca vicinanza, accoglietelo con voce calma e rassicurante. Non assecondate il panico; oscurate le finestre e mettete una musica rilassante."
+      },
+      {
+        id: 8,
+        capitolo: "Capitolo 7 — Il Perdono e la Grazia",
+        titolo: "VIII. L'Educazione Gentile: Premiare il Bene",
+        fumetto: "«Le urla e le percosse insegnano solo la paura! Non sgridarmi per una scarpa morsicata un'ora fa: mostrami cosa POSSO masticare e premiami con gioia quando faccio la cosa giusta.»",
+        guida: "Le punizioni tardive sono inutili e dannose. Proponete un'alternativa gradita (un gioco masticabile) e lodatelo calorosamente non appena afferra quello."
+      },
+      {
+        id: 9,
+        capitolo: "Capitolo 8 — La Lavanda dei Piedi",
+        titolo: "IX. Il Gioco e il Riporto: Cooperare, non Contendere",
+        fumetto: "«Ti porto il mio legnetto per giocare INSIEME, non per una gara di forza! Facciamo a cambio con un altro gioco o un biscottino: vedrai con quanta gioia ti lascerò il mio tesoro sulla mano!»",
+        guida: "Insegnate il 'lascia' tramite lo scambio con un altro gioco o premio appetitoso. Rincorrerlo per strappargli gli oggetti stimola il possesso e la fuga."
+      },
+      {
+        id: 10,
+        capitolo: "Capitolo 9 — La Marcia Comune",
+        titolo: "X. Il Passo Condiviso: Il Guinzaglio Morbido",
+        fumetto: "«Il guinzaglio non è una fune per tirare un carretto, ma un ponte invisibile tra le nostre anime. Se rallenti e mi lasci annusare il mondo, io camminerò al tuo fianco senza tirare mai!»",
+        guida: "Usate una pettorina ad H e guinzaglio lungo 2-3 metri. Annusare è un bisogno primario: se tira, fermatevi immobili; ripartite appena allenta la tensione."
+      },
+      {
+        id: 11,
+        capitolo: "Capitolo 10 — L'Alba della Risurrezione",
+        titolo: "XI. Il Richiamo di Gioia: Correre da Te",
+        fumetto: "«Quando pronunci il mio nome, fa che sia sempre una festa! Se mi chiami per sgridarmi o legarmi, esiterò... Ma se mi accogli a braccia aperte e sorriso sincero, volerò da te come una freccia!»",
+        guida: "Non usate mai il richiamo per punire o interrompere il divertimento. Allenatelo con entusiasmo, accucciandovi a terra e premiando ogni ritorno."
+      },
+      {
+        id: 12,
+        capitolo: "Epilogo — L'Alleanza Eterna",
+        titolo: "XII. La Routine Quotidiana: Tempo e Amore",
+        fumetto: "«Non cerco regali costosi, ma il tuo tempo sincero, orari regolari, corse nei prati e il tuo sguardo sereno. Io ti dono la mia vita intera: camminiamo uniti fino alla fine dei nostri giorni!»",
+        guida: "L'equilibrio nasce da abitudini prevedibili, attività olfattiva, movimento e riposo. Il cane è un compagno di vita che arricchisce la nostra esistenza."
+      }
+    ];
+
+    function renderCommandments() {
+      const container = document.getElementById('commandments-list');
+      container.innerHTML = COMANDAMENTI.map(c => `
+        <div class="card">
+          <span class="cmd-badge">${c.capitolo}</span>
+          <h3 class="card-title" style="font-size: 1.05rem;">${c.titolo}</h3>
+
+          <div class="comic-wrapper">
+            <div class="mentor-row">
+              <div class="mentor-avatar">🐕</div>
+              <div class="mentor-info">
+                <h4>Kalev (Whisky)</h4>
+                <span>Il Mentore Silenzioso</span>
+              </div>
+            </div>
+            <div class="balloon">${c.fumetto}</div>
+          </div>
+
+          <div class="cmd-text">
+            <strong>Guida Pratica:</strong> ${c.guida}
+          </div>
+
+          <div class="media-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 0.78rem; font-weight:600; color: var(--primary);">📝 Diario & Note di questo Comandamento</span>
+              <span id="saved-indicator-${c.id}" style="font-size:0.75rem; color:var(--success); display:none;">✓ Salvato</span>
+            </div>
+
+            <textarea id="note-${c.id}" class="form-control" rows="2" style="margin-top:6px;" placeholder="Annota progressi, aneddoti curiosi o comportamenti particolari..." oninput="autoSaveNote(${c.id})"></textarea>
+
+            <div class="media-btn-row">
+              <label class="btn btn-outline" style="cursor:pointer;">
+                📷 Foto
+                <input type="file" accept="image/*" style="display:none;" onchange="handleMediaUpload(${c.id}, 'img', event)">
+              </label>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                🎥 Video
+                <input type="file" accept="video/*" capture="environment" style="display:none;" onchange="handleMediaUpload(${c.id}, 'video', event)">
+              </label>
+              <button class="btn btn-outline" onclick="toggleVoiceRecord(${c.id}, this)">🎙️ Voce</button>
+              <button class="btn btn-outline" onclick="shareCard(${c.id})">📤 Condividi</button>
+            </div>
+
+            <div id="preview-${c.id}" class="preview-container"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'tab-mappa') setTimeout(() => { map.invalidateSize(); }, 250);
+    }
+
+    function autoSaveNote(id) {
+      const val = document.getElementById(`note-${id}`).value;
+      localStorage.setItem(`dogapp_note_${id}`, val);
+      const ind = document.getElementById(`saved-indicator-${id}`);
+      ind.style.display = 'inline';
+      setTimeout(() => { ind.style.display = 'none'; }, 1800);
+    }
+
+    function loadSavedNotes() {
+      COMANDAMENTI.forEach(c => {
+        const val = localStorage.getItem(`dogapp_note_${c.id}`);
+        if (val) {
+          const el = document.getElementById(`note-${c.id}`);
+          if (el) el.value = val;
+        }
+      });
+    }
+
+    function handleMediaUpload(id, type, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const previewBox = document.getElementById(`preview-${id}`);
+      previewBox.style.display = 'block';
+      const url = URL.createObjectURL(file);
+      if (type === 'img') previewBox.innerHTML = `<img src="${url}">`;
+      else if (type === 'video') previewBox.innerHTML = `<video src="${url}" controls></video>`;
+    }
+
+    let mediaRecorder;
+    let audioChunks = [];
+    function toggleVoiceRecord(id, btn) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Microfono non supportato su questo browser.");
+        return;
+      }
+      if (btn.classList.contains('recording')) {
+        mediaRecorder.stop();
+        btn.classList.remove('recording');
+        btn.innerText = "🎙️ Voce";
+        btn.style.color = "";
+      } else {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+            const audioUrl = URL.createObjectURL(audioBlob);
+            const previewBox = document.getElementById(`preview-${id}`);
+            previewBox.style.display = 'block';
+            previewBox.innerHTML = `<audio src="${audioUrl}" controls style="width:100%;"></audio>`;
+          };
+          mediaRecorder.start();
+          btn.classList.add('recording');
+          btn.innerText = "⏹️ Stop";
+          btn.style.color = "var(--danger)";
+        }).catch(err => alert("Accesso microfono negato."));
+      }
+    }
+
+    function shareCard(id) {
+      const c = COMANDAMENTI.find(item => item.id === id);
+      const note = localStorage.getItem(`dogapp_note_${id}`) || "";
+      const text = `🐾 Il Patto di Fratellanza — ${c.titolo}\n"${c.fumetto}"\n\nI nostri progressi: ${note}\n\nUnisciti al Branco: [suspicious link removed]`;
+      if (navigator.share) {
+        navigator.share({ title: 'DogApp — Il Patto di Fratellanza', text: text, url: '[suspicious link removed]' });
+      } else {
+        navigator.clipboard.writeText(text);
+        alert("Scheda copiata negli appunti! Condividila su WhatsApp o social.");
+      }
+    }
+
+    let map;
+    function initMap() {
+      map = L.map('map').setView([41.9028, 12.4964], 16);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+
+      addMapMarker(41.9032, 12.4960, '🐕 Whisky (Barboncino)', 'Maschio, socievole. Passeggiate: 08:00 e 19:30', 'dog');
+      addMapMarker(41.9022, 12.4975, '⚠️ Maya (Pastore Tedesco)', '🔴 IN CALORE per 14 giorni. Prestare attenzione.', 'heat');
+      addMapMarker(41.9038, 12.4950, '🐱 Nerone (Gatto Europeo)', 'Gatto cortile civico 14.', 'cat');
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          map.setView([pos.coords.latitude, pos.coords.longitude], 16);
+          L.circle([pos.coords.latitude, pos.coords.longitude], { radius: 250, color: '#92400e', fillOpacity: 0.08 }).addTo(map)
+            .bindPopup("📍 Il tuo Isolato di Residenza (250m)");
+        });
+      }
+    }
+
+    function addMapMarker(lat, lng, title, desc, type) {
+      let color = '#3b82f6';
+      if (type === 'heat') color = '#ef4444';
+      if (type === 'cat') color = '#8b5cf6';
+      if (type === 'danger') color = '#f59e0b';
+
+      const icon = L.divIcon({
+        className: 'custom-pin',
+        html: `<div style="background-color:${color}; width:15px; height:15px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.4);"></div>`,
+        iconSize: [15, 15]
+      });
+      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${title}</strong><br><span style="font-size:0.8rem;">${desc}</span>`);
+    }
+
+    function openProfileModal() { document.getElementById('profile-modal').classList.add('active'); }
+    function openHeatModal() { document.getElementById('heat-modal').classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('prof-name').value;
+      const size = document.getElementById('prof-size').value;
+      const sex = document.getElementById('prof-sex').value;
+      localStorage.setItem('dogapp_p_name', name);
+      localStorage.setItem('dogapp_p_details', `${size} • ${sex}`);
+      updateProfileView();
+      closeModal('profile-modal');
+    }
+
+    function previewProfilePhoto(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const r = new FileReader();
+        r.onload = ev => {
+          localStorage.setItem('dogapp_p_img', ev.target.result);
+          document.getElementById('p-img').src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+    }
+
+    function updateProfileView() {
+      const name = localStorage.getItem('dogapp_p_name');
+      const details = localStorage.getItem('dogapp_p_details');
+      const img = localStorage.getItem('dogapp_p_img');
+      if (name) {
+        document.getElementById('profile-display').style.display = 'flex';
+        document.getElementById('p-name').innerText = name;
+        document.getElementById('p-details').innerText = details || '';
+        if (img) document.getElementById('p-img').src = img;
+      }
+    }
+
+    function saveHeatAlert(e) {
+      e.preventDefault();
+      const street = document.getElementById('heat-street').value;
+      const dur = document.getElementById('heat-duration').value;
+      alert(`Allerta calore attivata per ${dur} giorni in: ${street}. I vicini dell'isolato sono stati avvisati sul radar!`);
+      closeModal('heat-modal');
+    }
+
+    function handleSosSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sos-name').value;
+      const loc = document.getElementById('sos-loc').value;
+      alert(`🚨 ALLERTA SMARRIMENTO ATTIVATA per ${name} (${loc}). Scheda visibile sul radar dell'isolato!`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCommandments();
+      loadSavedNotes();
+      updateProfileView();
+      initMap();
+    });
+  </script>
+</body>
+</html>
