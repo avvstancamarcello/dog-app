@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "DogApp — Il Patto di Fratellanza",
+  "short_name": "DogApp",
+  "description": "Educazione, diario e mappa di quartiere per la convivenza con i nostri animali.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d6b38d",
+  "theme_color": "#78350f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
