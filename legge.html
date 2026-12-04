@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#78350f">
+  <title>DogApp — Angolo della Legge</title>
+  <style>
+    :root { --brown: #78350f; --bg: #d2b48c; --card: #fffdf8; --text: #1f2937; --muted: #475569; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.4rem);
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+    header { background: var(--brown); color: #fff; padding: 16px; text-align: center; }
+    header h1 { margin: 0 0 12px; font-size: clamp(2.2rem, 1.8rem + 2vw, 3rem); }
+    main { max-width: 820px; margin: 0 auto; padding: 12px; }
+    section { background: var(--card); border-radius: 12px; padding: 18px 16px; margin-bottom: 14px; }
+    h2 { margin: 0 0 12px; font-size: 1.25em; color: var(--brown); }
+    blockquote { margin: 0 0 14px; padding: 12px 14px; border-left: 4px solid var(--brown); background: #fef3c7; font-weight: 600; }
+    ol { margin: 0; padding-left: 1.4em; }
+    li { margin-bottom: 10px; }
+    p { margin: 0 0 10px; }
+    details { margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    .note { font-size: 0.8em; color: var(--muted); }
+    a { color: var(--brown); font-weight: 600; }
+    .back { display: block; max-width: 820px; margin: 0 auto; padding: 14px; font-size: 1em; font-weight: 700; background: #fff; color: var(--brown); border-radius: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚖️ Angolo della Legge</h1>
+    <a class="back" href="./">← Torna alla home</a>
+  </header>
+  <main>
+    <section>
+      <blockquote>Informazioni generali per convivere in regola con il proprio cane o gatto. Non sono consulenza legale: le regole locali possono cambiare, verifica sempre il regolamento del tuo Comune e della tua ASL.</blockquote>
+    </section>
+
+    <section id="obblighi">
+      <h2>📋 Obblighi del proprietario di cani</h2>
+      <ol>
+        <li><strong>Microchip e anagrafe canina:</strong> ogni cane deve essere identificato con microchip e iscritto all'anagrafe regionale (Legge 281/1991 e normativa regionale). Cambio di proprietario, di residenza o decesso vanno comunicati all'anagrafe.</li>
+        <li><strong>Guinzaglio e museruola:</strong> nelle aree urbane e nei luoghi frequentati dal pubblico il cane va tenuto al guinzaglio, con la museruola a portata di mano (Ordinanza del Ministero della Salute del 6 agosto 2013 e successive).</li>
+        <li><strong>Feci:</strong> raccoglile sempre, portando con te i sacchetti.</li>
+        <li><strong>Responsabilità civile:</strong> il proprietario risponde dei danni causati dall'animale (art. 2052 del Codice civile).</li>
+        <li><strong>In auto:</strong> il cane va trasportato in modo da non intralciare la guida (art. 169 del Codice della Strada).</li>
+      </ol>
+    </section>
+
+    <section id="maltrattamento">
+      <h2>🚫 Maltrattamento e abbandono</h2>
+      <p>Maltrattare, uccidere o abbandonare un animale è reato (artt. 544-bis e seguenti e art. 727 del Codice penale, Legge 189/2004). Se vedi un maltrattamento chiama le Forze dell'Ordine (112) o la Polizia Locale.</p>
+    </section>
+
+    <section id="gatti">
+      <h2>🐱 Gatti e colonie feline</h2>
+      <p>I gatti che vivono in libertà sono protetti: non possono essere maltrattati né spostati dal loro habitat, e le colonie feline sono tutelate (Legge 281/1991, art. 2). Chi le cura può farlo con il supporto dell'ASL per le sterilizzazioni.</p>
+    </section>
+
+    <section id="roma">
+      <h2>🏛️ Novità: il nuovo regolamento di Roma</h2>
+      <p>Dopo 21 anni l'Assemblea capitolina ha approvato il nuovo regolamento per la tutela e il benessere degli animali. Secondo la stampa, le principali novità sono:</p>
+      <ol>
+        <li>obbligo di lavare con acqua le superfici sporcate dalle urine del cane, tranne spazi verdi, aiuole alla base degli alberi e manto stradale;</li>
+        <li>patentino obbligatorio per i proprietari nei casi individuati dalle ASL;</li>
+        <li>controlli più stringenti sulle adozioni e divieto di vendita di animali tra privati;</li>
+        <li>misure contro l'accumulo patologico di animali nelle abitazioni;</li>
+        <li>venti articoli dedicati alle colonie feline, con verifica della loro presenza prima di aprire nuovi cantieri;</li>
+        <li>maggiori restrizioni all'impiego degli animali.</li>
+      </ol>
+      <p class="note">Fonte: notizia di Repubblica Roma. Consulta il testo ufficiale sul sito di Roma Capitale per date di entrata in vigore e dettagli.</p>
+    </section>
+
+    <section id="comune">
+      <h2>🔎 Il regolamento del tuo Comune</h2>
+      <p>Ogni Comune ha un regolamento proprio (aree cani, orari, sanzioni). Cercalo sul sito del Comune alla voce «regolamento tutela animali» o chiedi alla Polizia Locale e alla ASL veterinaria.</p>
+    </section>
+  </main>
+</body>
+</html>
