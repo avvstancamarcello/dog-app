@@ -13,3 +13,8 @@
 
 ### Installazione e uso offline
 DogApp può essere aggiunta alla schermata iniziale dal menu del browser su un dispositivo compatibile. Dopo la prima visita online, la pagina e le note salvate nel browser sono disponibili anche offline. La mappa e i suoi dati esterni richiedono una connessione; font e altri contenuti esterni potrebbero non essere disponibili offline. L'installazione e il funzionamento offline richiedono HTTPS o localhost.
+
+### Database condiviso (Supabase)
+Per rendere pubbliche le foto e la mappa tra tutti gli utenti: creare un progetto Supabase (regione UE), abilitare *Anonymous sign-ins*, eseguire `supabase/schema.sql` e inserire `SUPABASE_URL` e `SUPABASE_ANON_KEY` in `index.html`. Senza queste chiavi l'app funziona solo con i dati locali del browser.
+
+La residenza del cane (via e città) si dichiara esplicitamente e può essere modificata solo dal registrante o da chi conosce il PIN consegnato alla registrazione (blocco di 15 minuti dopo 5 tentativi errati). Foto e nome sono pubblicati solo con il consenso dell'utente; nome, cognome ed email del proprietario non sono mai pubblici.
