@@ -475,6 +475,15 @@
         </div>
         <button class="btn btn-outline" onclick="openProModal()">➕ Sei un professionista? Registra la tua attività</button>
       </div>
+
+      <div class="card">
+        <h3 class="card-title">🏆 Esposizioni canine</h3>
+        <p style="font-size: 1rem; color: var(--text-muted);">Calendario di esposizioni, raduni, prove e agility. Gli organizzatori possono inserire gratis i propri eventi.</p>
+        <div class="map-actions">
+          <button class="btn btn-primary" onclick="openShows()">🔎 Cerca eventi</button>
+          <button class="btn btn-outline" onclick="document.getElementById('show-modal').classList.add('active')">➕ Inserisci evento</button>
+        </div>
+      </div>
     </div>
 
     <!-- TAB 3: SEZIONE GATTI -->
@@ -783,6 +792,106 @@
           </label>
         </div>
         <button type="submit" class="btn btn-primary">Registra attività</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Ricerca esposizioni -->
+  <div id="shows-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('shows-modal')">&times;</button>
+      <h3 class="card-title">🏆 Esposizioni canine</h3>
+      <div class="form-group">
+        <label>Zona (vuoto = la tua posizione o il centro mappa):</label>
+        <input type="text" id="shows-place" class="form-control" placeholder="Es. Milano">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>Distanza:</label>
+          <select id="shows-radius" class="form-control">
+            <option value="50">50 km</option>
+            <option value="150" selected>150 km</option>
+            <option value="500">500 km</option>
+            <option value="3000">Tutta Italia</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo:</label>
+          <select id="shows-kind" class="form-control">
+            <option value="">Tutti</option>
+            <option value="esposizione">Esposizione</option>
+            <option value="raduno">Raduno</option>
+            <option value="prova">Prova di lavoro</option>
+            <option value="agility">Agility</option>
+            <option value="altro">Altro</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="runShowSearch(true)">🔎 Cerca</button>
+      <div id="shows-results" aria-live="polite"></div>
+      <button id="shows-more" class="btn btn-outline" style="margin-top:10px;" hidden onclick="runShowSearch(false)">Carica altri</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Inserisci esposizione -->
+  <div id="show-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('show-modal')">&times;</button>
+      <h3 class="card-title">➕ Inserisci evento</h3>
+      <form onsubmit="saveShow(event)">
+        <div class="form-group">
+          <label>Titolo:</label>
+          <input type="text" id="show-title" class="form-control" maxlength="120" required placeholder="Es. Esposizione Nazionale di Bellezza">
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Tipo:</label>
+            <select id="show-kind" class="form-control" required>
+              <option value="esposizione">Esposizione</option>
+              <option value="raduno">Raduno</option>
+              <option value="prova">Prova di lavoro</option>
+              <option value="agility">Agility</option>
+              <option value="altro">Altro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Organizzatore:</label>
+            <input type="text" id="show-org" class="form-control" maxlength="100">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Dal:</label>
+            <input type="date" id="show-start" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Al:</label>
+            <input type="date" id="show-end" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Via / sede:</label>
+          <input type="text" id="show-street" class="form-control" maxlength="120">
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Città:</label>
+            <input type="text" id="show-city" class="form-control" maxlength="80" required>
+          </div>
+          <div class="form-group">
+            <label>Provincia:</label>
+            <input type="text" id="show-prov" class="form-control" maxlength="40">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sito o iscrizioni (facoltativo):</label>
+          <input type="url" id="show-web" class="form-control" maxlength="200" placeholder="https://">
+        </div>
+        <div class="form-group">
+          <label>Descrizione (max 400 caratteri):</label>
+          <textarea id="show-desc" class="form-control" rows="3" maxlength="400"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Pubblica evento</button>
       </form>
     </div>
   </div>
@@ -1401,6 +1510,89 @@
       alert('Attività registrata. Ora compare nelle ricerche.');
       e.target.reset();
       closeModal('pro-modal');
+    }
+
+    // --- Esposizioni canine ---
+    const SHOW_PAGE = 20;
+    let showsOffset = 0, showsRef = null;
+
+    function openShows() {
+      document.getElementById('shows-modal').classList.add('active');
+      runShowSearch(true);
+    }
+
+    async function runShowSearch(reset) {
+      const box = document.getElementById('shows-results');
+      const more = document.getElementById('shows-more');
+      if (reset) {
+        box.textContent = 'Ricerca in corso…';
+        showsOffset = 0;
+        showsRef = userPos || (map ? { lat: map.getCenter().lat, lng: map.getCenter().lng } : { lat: 41.9028, lng: 12.4964 });
+        const place = document.getElementById('shows-place').value.trim();
+        if (place) {
+          const found = await geocodeAddress('', place);
+          if (!found) { box.textContent = 'Zona non trovata.'; more.hidden = true; return; }
+          showsRef = found;
+        }
+      }
+      const radius = parseFloat(document.getElementById('shows-radius').value);
+      const kind = document.getElementById('shows-kind').value || null;
+      let items;
+      if (sb) {
+        const { data, error } = await sb.rpc('nearby_shows', { p_lat: showsRef.lat, p_lng: showsRef.lng, p_radius_km: radius, p_kind: kind, p_limit: SHOW_PAGE, p_offset: showsOffset });
+        if (error) { box.textContent = 'Errore: ' + error.message; return; }
+        items = data || [];
+      } else {
+        const today = new Date().toISOString().slice(0, 10);
+        items = getStored('dogapp_shows').filter(x => x.end_date >= today && (!kind || x.kind === kind))
+          .map(x => ({ ...x, distance_km: distKm(showsRef, x) })).filter(x => x.distance_km <= radius)
+          .sort((a, b) => a.start_date.localeCompare(b.start_date)).slice(showsOffset, showsOffset + SHOW_PAGE);
+      }
+      if (reset) box.innerHTML = '';
+      if (reset && !items.length) box.innerHTML = '<p style="margin-top:8px;">Nessun evento in programma in questa zona. Amplia la distanza o inserisci un evento.</p>';
+      const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('it-IT');
+      box.insertAdjacentHTML('beforeend', items.map(x => {
+        const web = safeUrl(x.website);
+        const dates = x.start_date === x.end_date ? fmt(x.start_date) : `${fmt(x.start_date)} – ${fmt(x.end_date)}`;
+        return `<div class="result-item"><strong>${escapeHtml(x.title)}</strong>
+          ${x.verified ? ' <span class="badge ok">✓ Verificato</span>' : ''} <span class="badge">${escapeHtml(x.kind)}</span>
+          <small>📅 ${escapeHtml(dates)}</small>
+          <small>${escapeHtml([x.street, x.city, x.province].filter(Boolean).join(', '))} • ${x.distance_km.toFixed(0)} km</small>
+          ${x.organizer ? `<small>Org.: ${escapeHtml(x.organizer)}</small>` : ''}
+          ${x.description ? `<p>${escapeHtml(x.description)}</p>` : ''}
+          ${web ? `<a href="${escapeHtml(web)}" target="_blank" rel="noopener noreferrer">🌐 Sito / iscrizioni</a>` : ''}</div>`;
+      }).join(''));
+      showsOffset += items.length;
+      more.hidden = items.length < SHOW_PAGE;
+    }
+
+    async function saveShow(e) {
+      e.preventDefault();
+      const g = id => document.getElementById(id).value.trim();
+      const rec = { title: g('show-title'), kind: g('show-kind'), organizer: g('show-org'), start_date: g('show-start'), end_date: g('show-end'),
+        street: g('show-street'), city: g('show-city'), province: g('show-prov'), website: g('show-web'), description: g('show-desc') };
+      const today = new Date().toISOString().slice(0, 10);
+      if (rec.start_date < today) { alert('La data di inizio deve essere futura.'); return; }
+      if (rec.end_date < rec.start_date) { alert('La data di fine precede quella di inizio.'); return; }
+      if (rec.website && !safeUrl(rec.website)) { alert('Il sito deve iniziare con http:// o https://'); return; }
+      const found = await geocodeAddress(rec.street, rec.city);
+      if (!found) { alert('Sede non trovata. Controlla via e città.'); return; }
+      rec.lat = found.lat; rec.lng = found.lng;
+      if (sb) {
+        const { error } = await sb.rpc('register_show', {
+          p_title: rec.title, p_kind: rec.kind, p_organizer: rec.organizer, p_start: rec.start_date, p_end: rec.end_date,
+          p_street: rec.street, p_city: rec.city, p_province: rec.province, p_lat: rec.lat, p_lng: rec.lng,
+          p_website: rec.website, p_description: rec.description
+        });
+        if (error) { alert('Evento non pubblicato: ' + (error.message || 'errore sconosciuto')); return; }
+      } else {
+        const list = getStored('dogapp_shows');
+        list.push(rec);
+        localStorage.setItem('dogapp_shows', JSON.stringify(list.slice(-200)));
+      }
+      alert('Evento pubblicato.');
+      e.target.reset();
+      closeModal('show-modal');
     }
 
     async function geocodeAddress(street, city) {
