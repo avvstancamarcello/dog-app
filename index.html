@@ -410,7 +410,7 @@
     <div id="tab-comandamenti" class="tab-content active">
       <div class="prologue-box">
         <strong>La Profezia della Mamma al suo cucciolo:</strong><br>
-        «Ti chiamerai Dodici, piccolo mio. Un giorno incontrerai la Persona della quale comprenderai la voce. Quel giorno nascerà un patto eterno: imparerete insieme 12 comandamenti che rispettano la tua natura ed il ruolo che ciascuno di voi avrà, per sempre, nel territorio della famiglia.»
+        «Io ti ho chiamato Dodici, piccolo mio. Un giorno incontrerai la Persona della quale comprenderai la voce. Quel giorno nascerà un patto eterno: imparerete insieme (12) dodici comandamenti che rispettano la tua natura ed il ruolo che ciascuno di voi avrà, per sempre, nel territorio della famiglia.»
       </div>
 
       <a class="btn btn-outline" style="margin-bottom:12px; text-decoration:none; text-align:center;" href="legge.html">⚖️ Angolo della Legge: obblighi e normative</a>
@@ -1053,7 +1053,7 @@
 
     function renderCommandments() {
       const container = document.getElementById('commandments-list');
-      container.innerHTML = COMANDAMENTI.map(c => `
+      container.innerHTML = COMANDAMENTI.map((c, i) => `
         <div class="card">
           <span class="cmd-badge">${c.capitolo}</span>
           <h3 class="card-title" style="font-size: 1.05rem;">${c.titolo}</h3>
@@ -1063,7 +1063,7 @@
               <div class="mentor-avatar">🐕</div>
               <div class="mentor-info">
                 <h4>Kalev (Whisky)</h4>
-                <span>Il Mentore Silenzioso</span>
+                <span>L'educatore insegna: ${i + 1}/${COMANDAMENTI.length}</span>
               </div>
             </div>
             <div class="balloon">${c.fumetto}</div>
