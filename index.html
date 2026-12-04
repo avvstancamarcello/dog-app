@@ -71,7 +71,7 @@
       gap: 8px;
     }
     header p {
-      font-size: 0.9rem;
+      font-size: 1rem;
       margin-top: 4px;
     }
 
@@ -177,7 +177,7 @@
     }
     .mentor-info h4 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
     .mentor-info { min-width: 0; }
-    .mentor-info span { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; }
+    .mentor-info span { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; }
     
     .balloon {
       position: relative;
@@ -204,7 +204,7 @@
       display: inline-block;
       background: var(--primary-light);
       color: var(--primary-dark);
-      font-size: 0.85rem;
+      font-size: 1rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 20px;
@@ -328,7 +328,7 @@
       margin-top: 8px;
     }
     .media-btn-row .btn {
-      font-size: 0.9rem;
+      font-size: 1rem;
       padding: 8px;
       flex: 1 1 45%;
     }
@@ -377,8 +377,8 @@
     .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .svc-grid .btn { width: 100%; }
     .result-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 1rem; }
-    .result-item small { display: block; color: var(--text-muted); font-size: 0.9rem; }
-    .badge { display: inline-block; font-size: 0.85rem; padding: 1px 8px; border-radius: 12px; background: #e2e8f0; color: #334155; }
+    .result-item small { display: block; color: var(--text-muted); font-size: 1rem; }
+    .badge { display: inline-block; font-size: 1rem; padding: 1px 8px; border-radius: 12px; background: #e2e8f0; color: #334155; }
     .badge.ok { background: #dcfce7; color: #166534; }
     .pet-slot .vbadge { position: absolute; top: 2px; right: 2px; left: auto; bottom: auto; background: #16a34a; border-radius: 50%; width: 18px; height: 18px; padding: 0; font-size: 0.7rem; line-height: 18px; }
     .diary-heading { font-size: 1rem; font-weight: 600; color: var(--primary-dark); }
@@ -501,7 +501,7 @@
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
             <strong>🐱 Romeo (Soriano Europeo)</strong>
-            <span style="font-size:0.9rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">Gatto d'Appartamento</span>
+            <span style="font-size: 1rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">Gatto d'Appartamento</span>
           </div>
           <p style="font-size:1rem; color:#334155; margin-top:4px;">Via dei Fiori 12 • Balcone 1° piano. Abituate i cani al non-inseguimento sotto la ringhiera.</p>
         </div>
@@ -645,7 +645,7 @@
             <span>✓ Richiedi il <strong>profilo verificato</strong>: servono microchip di 15 cifre ed email. Il badge viene assegnato dopo il controllo sull'anagrafe canina; fino ad allora il profilo risulta «in verifica».</span>
           </label>
         </div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+        <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 10px;">
           Con il database condiviso attivo, al salvataggio riceverai un PIN: conservalo, serve per modificare la residenza del cane da un altro dispositivo. Solo chi ha registrato il cane può modificarla.
         </p>
         <div class="form-group">
@@ -704,7 +704,7 @@
           <label>Scrivi al proprietario (max 500 caratteri):</label>
           <textarea id="contact-msg" class="form-control" rows="3" maxlength="500" required placeholder="Es. Ciao! Possiamo organizzare una passeggiata insieme sabato alle 10?"></textarea>
         </div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+        <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 10px;">
           Riservato: il proprietario non vedrà i tuoi dati personali e risponderà qui, nella sezione «📬 Messaggi». Non scrivere numeri di telefono o indirizzi se non vuoi condividerli.
         </p>
         <button type="submit" class="btn btn-primary">✉️ Invia messaggio</button>
@@ -1076,7 +1076,7 @@
           <div class="media-box">
             <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
               <span class="diary-heading">📝 Diario & Note di questo Comandamento</span>
-              <span id="saved-indicator-${c.id}" style="font-size:0.9rem; color:var(--success); display:none;">✓ Salvato</span>
+              <span id="saved-indicator-${c.id}" style="font-size: 1rem; color:var(--success); display:none;">✓ Salvato</span>
             </div>
 
             <textarea id="note-${c.id}" class="form-control" rows="2" style="margin-top:6px;" aria-label="Diario e note: ${c.titolo}" placeholder="Annota progressi, aneddoti curiosi o comportamenti particolari..." oninput="autoSaveNote(${c.id})"></textarea>
@@ -1673,7 +1673,7 @@
           <div class="card cat-saved">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
               <strong>🐱 ${escapeHtml(c.name)}</strong>
-              <span style="font-size:0.9rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">${escapeHtml(c.kind)}</span>
+              <span style="font-size: 1rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">${escapeHtml(c.kind)}</span>
             </div>
             <p style="font-size:1rem; color:#334155; margin-top:4px;">${escapeHtml(c.place)}</p>
           </div>`);
