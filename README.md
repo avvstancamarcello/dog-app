@@ -1,0 +1,12 @@
+# 🐕 DogApp — Piattaforma Partecipata per la Convivenza Urbana a 6 Zampe
+
+> **Un'anagrafe geo-residenziale di quartiere nata dall'insegnamento etologico di Kalev per vivere l'isolato in sicurezza, armonia e rispetto reciproco.**
+
+### 🎯 I Pilastri del Progetto
+1. 📜 **Educazione Etologica Familiare:** I 12 Comandamenti di Kalev per una crescita serena in casa e nel territorio.
+2. 📍 **Censimento dell'Isolato & Orario Incontri:** Mappa dei cani residenti (taglia, sesso, carattere) e fasce orarie delle passeggiate abituali per pianificare uscite tranquille.
+3. 🔴 **Traccia Calore Femmine in Corso:** Radar preventivo temporaneo per evitare zuffe e disagi tra maschi interi nel vicinato.
+4. 🐱 **Prevenzione Conflitti Cani-Gatti:** Mappatura dei felini residenti (balconi, cortili, colonie) per scongiurare inseguimenti.
+5. 🚨 **Allerta Smarrimenti:** Rete di soccorso e ricongiungimento tempestivo geolocalizzata nel raggio dell'isolato.
+
+🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
