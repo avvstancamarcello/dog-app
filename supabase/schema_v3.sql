@@ -23,6 +23,7 @@ create index if not exists dog_shows_geo_idx on public.dog_shows (lat, lng);
 
 alter table public.dog_shows enable row level security;
 revoke all on public.dog_shows from anon, authenticated;
+drop policy if exists dog_shows_public_read on public.dog_shows;
 create policy dog_shows_public_read on public.dog_shows for select using (true);
 grant select on public.dog_shows to anon, authenticated;
 

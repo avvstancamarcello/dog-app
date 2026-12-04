@@ -121,6 +121,7 @@ create table if not exists public.pros (
 );
 alter table public.pros enable row level security;
 revoke all on public.pros from anon, authenticated;
+drop policy if exists pros_public_read on public.pros;
 create policy pros_public_read on public.pros for select using (true);
 grant select on public.pros to anon, authenticated;
 
