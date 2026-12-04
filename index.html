@@ -37,13 +37,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { font-size: 125%; }
+    html { font-size: 250%; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: calc(120px + env(safe-area-inset-bottom));
+      overflow-wrap: anywhere;
     }
 
     header {
@@ -71,8 +71,8 @@
 
     /* Bottom Navigation Bar */
     .nav-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
+      position: sticky;
+      bottom: 0;
       background: #ffffff;
       border-top: 1px solid var(--border);
       display: flex;
@@ -93,6 +93,7 @@
       font-weight: 600;
       cursor: pointer;
       flex: 1;
+      min-width: 0;
       min-height: 52px;
       transition: all 0.2s ease;
     }
@@ -126,9 +127,6 @@
       font-size: 1.15rem;
       color: var(--primary-dark);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     /* Prologo Box */
@@ -170,6 +168,7 @@
       flex-shrink: 0;
     }
     .mentor-info h4 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
+    .mentor-info { min-width: 0; }
     .mentor-info span { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; }
     
     .balloon {
@@ -276,6 +275,14 @@
       margin: 12px 0;
       z-index: 10;
     }
+    #map .leaflet-control-zoom-in, #map .leaflet-control-zoom-out {
+      width: 52px;
+      height: 52px;
+      line-height: 52px;
+      font-size: 36px;
+    }
+    #map.leaflet-touch .leaflet-control-zoom-in, #map.leaflet-touch .leaflet-control-zoom-out { font-size: 44px; }
+    #map .leaflet-popup-close-button { width: 48px; height: 48px; font-size: 32px; line-height: 48px; }
     .map-legend {
       display: flex;
       flex-wrap: wrap;
@@ -341,6 +348,7 @@
       padding: 20px;
       position: relative;
     }
+    .modal-content > .card-title { padding-right: 1.4rem; }
     .modal-close {
       position: absolute;
       top: 12px; right: 14px;
@@ -353,6 +361,9 @@
     }
     .map-actions { margin-top: 12px; display: flex; gap: 8px; }
     .diary-heading { font-size: 1rem; font-weight: 600; color: var(--primary-dark); }
+    @media (max-width: 640px) {
+      .nav-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 480px) {
       header { position: static; padding: 16px; }
       .container { padding: 12px; }
@@ -361,6 +372,7 @@
       .map-actions { flex-direction: column; }
       .comic-wrapper { padding: 10px; }
       .balloon { padding: 12px; }
+      .media-btn-row .btn { flex-basis: 100%; }
     }
   </style>
 </head>
@@ -740,7 +752,7 @@
           </div>
 
           <div class="media-box">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
               <span class="diary-heading">📝 Diario & Note di questo Comandamento</span>
               <span id="saved-indicator-${c.id}" style="font-size:0.9rem; color:var(--success); display:none;">✓ Salvato</span>
             </div>
