@@ -288,6 +288,7 @@
     }
     #map.leaflet-touch .leaflet-control-zoom-in, #map.leaflet-touch .leaflet-control-zoom-out { font-size: 44px; }
     #map .leaflet-popup-close-button { width: 48px; height: 48px; font-size: 32px; line-height: 48px; }
+    .place-filter { margin: 10px 0; }
     .pet-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
     .pet-slot { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; border: 2px dashed var(--border); background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.6rem; }
     button.pet-slot { padding: 0; font: inherit; cursor: pointer; }
@@ -460,6 +461,28 @@
         <div id="map"></div>
         <p id="map-unavailable" hidden>La mappa non è disponibile. Verifica la connessione a Internet e ricarica la pagina.</p>
 
+        <form class="place-filter" onsubmit="searchPets(event)">
+          <div class="form-group">
+            <label for="f-city">Città / Comune:</label>
+            <input type="text" id="f-city" class="form-control" maxlength="80" placeholder="Es. Roma">
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="f-neigh">Quartiere:</label>
+              <input type="text" id="f-neigh" class="form-control" maxlength="80" placeholder="Es. Prati">
+            </div>
+            <div class="form-group">
+              <label for="f-bld">Condominio / edificio:</label>
+              <input type="text" id="f-bld" class="form-control" maxlength="120" placeholder="Es. Residenza Aurora">
+            </div>
+          </div>
+          <div class="map-actions">
+            <button type="submit" class="btn btn-primary">🔎 Cerca il branco</button>
+            <button type="button" class="btn btn-outline" onclick="resetPetSearch()">Azzera filtri</button>
+          </div>
+          <p id="gallery-status" style="margin-top: 6px;"></p>
+        </form>
+
         <div class="pet-gallery" id="pet-gallery" aria-label="Cani e gatti registrati"></div>
 
         <div class="map-legend">
@@ -619,6 +642,16 @@
             <input type="text" id="checkin-city" class="form-control" placeholder="Es. Roma">
           </div>
         </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Quartiere (facoltativo):</label>
+            <input type="text" id="checkin-neigh" class="form-control" maxlength="80" placeholder="Es. Prati">
+          </div>
+          <div class="form-group">
+            <label>Condominio / edificio (facoltativo):</label>
+            <input type="text" id="checkin-bld" class="form-control" maxlength="120" placeholder="Es. Residenza Aurora">
+          </div>
+        </div>
         <div class="form-group">
           <label>Note (carattere, orari delle passeggiate):</label>
           <input type="text" id="checkin-notes" class="form-control" placeholder="Es. Socievole. Passeggiate: 08:00 e 19:30">
@@ -677,6 +710,16 @@
           <div class="form-group">
             <label>Città:</label>
             <input type="text" id="owner-city" class="form-control" required>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Quartiere:</label>
+            <input type="text" id="owner-neigh" class="form-control" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label>Condominio / edificio:</label>
+            <input type="text" id="owner-bld" class="form-control" maxlength="120">
           </div>
         </div>
         <button type="submit" class="btn btn-primary">Aggiorna residenza</button>
@@ -1271,14 +1314,48 @@
       (data || []).forEach(d => addMapMarker(d.lat, d.lng, '🐕 ' + d.name, d.notes || 'Cane del quartiere.', 'dog'));
     }
 
-    async function renderPetGallery() {
+    function getPetFilters() {
+      const v = id => document.getElementById(id).value.trim();
+      return { city: v('f-city'), neigh: v('f-neigh'), bld: v('f-bld') };
+    }
+
+    function searchPets(e) {
+      e.preventDefault();
+      renderPetGallery(true);
+    }
+
+    function resetPetSearch() {
+      ['f-city', 'f-neigh', 'f-bld'].forEach(id => { document.getElementById(id).value = ''; });
+      renderPetGallery();
+    }
+
+    async function renderPetGallery(focusMap) {
       const gallery = document.getElementById('pet-gallery');
+      const status = document.getElementById('gallery-status');
+      const f = getPetFilters();
+      const filtered = !!(f.city || f.neigh || f.bld);
       let pets;
-      if (sb) {
+      if (filtered) {
+        if (sb) {
+          const { data, error } = await sb.rpc('search_pets', {
+            p_city: f.city || null, p_neighborhood: f.neigh || null, p_building: f.bld || null, p_limit: 8
+          });
+          if (error) { console.error(error); status.textContent = 'Ricerca non riuscita: ' + (error.message || 'errore'); return; }
+          pets = data || [];
+        } else {
+          const m = (val, q) => !q || (val || '').toLowerCase().includes(q.toLowerCase());
+          pets = getStored('dogapp_gallery').reverse().filter(p => m(p.city, f.city) && m(p.neighborhood, f.neigh) && m(p.building, f.bld)).slice(0, 8);
+        }
+        status.textContent = pets.length ? `Trovati: ${pets.length}` : 'Nessun cane o gatto registrato con questi filtri.';
+        const first = pets.find(p => p.lat != null);
+        if (focusMap && first && map) map.setView([first.lat, first.lng], 15);
+      } else if (sb) {
+        status.textContent = '';
         const ref = userPos || (map ? { lat: map.getCenter().lat, lng: map.getCenter().lng } : { lat: 41.9028, lng: 12.4964 });
         const { data } = await sb.rpc('nearby_pets', { p_lat: ref.lat, p_lng: ref.lng, p_limit: 8 });
         pets = data || [];
       } else {
+        status.textContent = '';
         pets = getStored('dogapp_gallery').reverse();
         if (userPos) {
           const d = p => (p.lat - userPos.lat) ** 2 + ((p.lng - userPos.lng) * Math.cos(userPos.lat * Math.PI / 180)) ** 2;
@@ -1294,10 +1371,11 @@
           continue;
         }
         const photo = safePhoto(p.img || p.photo);
+        const place = [p.building, p.neighborhood, p.city].filter(Boolean).join(', ');
         const inner = `${photo ? `<img src="${photo}" alt="${escapeHtml(p.name)}">` : '🐾'}<span>${escapeHtml(p.name)}</span>${p.verified ? '<span class="vbadge" title="Profilo verificato">✓</span>' : ''}`;
         gallery.insertAdjacentHTML('beforeend', sb && p.id
-          ? `<button type="button" class="pet-slot filled" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}" data-status="${p.verified ? 'v' : p.verify_requested ? 'r' : 'n'}" onclick="openPetModal(this.dataset.id, this.dataset.name, this.dataset.status)">${inner}</button>`
-          : `<div class="pet-slot filled">${inner}</div>`);
+          ? `<button type="button" class="pet-slot filled" title="${escapeHtml(place)}" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}" data-status="${p.verified ? 'v' : p.verify_requested ? 'r' : 'n'}" onclick="openPetModal(this.dataset.id, this.dataset.name, this.dataset.status)">${inner}</button>`
+          : `<div class="pet-slot filled" title="${escapeHtml(place)}">${inner}</div>`);
       }
     }
 
@@ -1311,12 +1389,15 @@
       e.preventDefault();
       const street = document.getElementById('owner-street').value.trim();
       const city = document.getElementById('owner-city').value.trim();
+      const neigh = document.getElementById('owner-neigh').value.trim();
+      const bld = document.getElementById('owner-bld').value.trim();
       const found = await geocodeAddress(street, city);
       if (!found) { alert('Indirizzo non trovato. Controlla via e città.'); return; }
       const { data, error } = await sb.rpc('update_pet_residence', {
         p_id: document.getElementById('owner-pet-id').value,
         p_pin: document.getElementById('owner-pin').value.trim() || null,
-        p_street: street, p_city: city, p_lat: found.lat, p_lng: found.lng
+        p_street: street, p_city: city, p_lat: found.lat, p_lng: found.lng,
+        p_neighborhood: neigh || null, p_building: bld || null
       });
       if (error || !data) {
         alert('Non autorizzato: solo il registrante può modificare la residenza. Controlla il PIN (dopo 5 errori il blocco dura 15 minuti).');
@@ -1608,6 +1689,8 @@
       const file = document.getElementById('checkin-photo').files[0];
       const street = document.getElementById('checkin-street').value.trim();
       const city = document.getElementById('checkin-city').value.trim();
+      const neigh = document.getElementById('checkin-neigh').value.trim();
+      const bld = document.getElementById('checkin-bld').value.trim();
       let c = map.getCenter();
       if (street || city) {
         const found = await geocodeAddress(street, city);
@@ -1630,7 +1713,8 @@
         const { data, error } = await sb.rpc('register_pet', {
           p_name: title, p_notes: desc || null, p_street: street || null, p_city: city || null,
           p_lat: c.lat, p_lng: c.lng, p_photo: img, p_consent: consent,
-          p_microchip: chip, p_email: email, p_verify: verify
+          p_microchip: chip, p_email: email, p_verify: verify,
+          p_neighborhood: neigh || null, p_building: bld || null
         });
         if (error) { console.error(error); alert('Registrazione non riuscita: ' + (error.message || 'errore sconosciuto')); return; }
         addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
@@ -1643,7 +1727,7 @@
         addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
         if (consent) {
           const gallery = getStored('dogapp_gallery');
-          gallery.push({ name: title, img, lat: c.lat, lng: c.lng, street, city });
+          gallery.push({ name: title, img, lat: c.lat, lng: c.lng, street, city, neighborhood: neigh, building: bld });
           try {
             localStorage.setItem('dogapp_gallery', JSON.stringify(gallery.slice(-50)));
           } catch (err) {
