@@ -26,7 +26,7 @@
       --card-bg: #fffaf3;
       --text: #2d211b;
       --text-muted: #514035;
-      --border: #a88a70;
+      --border: #80634d;
       --danger: #b42318;
       --danger-light: #fee2e2;
       --success: #166534;
@@ -37,12 +37,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 125%; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: calc(90px + env(safe-area-inset-bottom));
+      line-height: 1.6;
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
     }
 
     header {
@@ -64,8 +65,7 @@
       gap: 8px;
     }
     header p {
-      font-size: 0.82rem;
-      opacity: 0.9;
+      font-size: 0.9rem;
       margin-top: 4px;
     }
 
@@ -89,18 +89,18 @@
       align-items: center;
       gap: 3px;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       flex: 1;
-      min-height: 48px;
+      min-height: 52px;
       transition: all 0.2s ease;
     }
     .nav-btn .icon { font-size: 1.35rem; }
-    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active { color: var(--primary-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     .container {
-      max-width: 760px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -169,8 +169,8 @@
       border: 2px solid var(--accent);
       flex-shrink: 0;
     }
-    .mentor-info h4 { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
-    .mentor-info span { font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; }
+    .mentor-info h4 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
+    .mentor-info span { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; }
     
     .balloon {
       position: relative;
@@ -180,7 +180,7 @@
       border: 2px solid var(--primary);
       font-size: 1rem;
       color: #292524;
-      line-height: 1.45;
+      line-height: 1.6;
       box-shadow: var(--shadow-sm);
     }
     .balloon::before {
@@ -197,7 +197,7 @@
       display: inline-block;
       background: var(--primary-light);
       color: var(--primary-dark);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 20px;
@@ -237,6 +237,7 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
     }
+    .form-control::placeholder, textarea::placeholder { color: #665449; opacity: 1; }
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -279,7 +280,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.9rem;
+      font-size: 1rem;
       padding: 8px 12px;
       background: #f1f5f9;
       border-radius: 8px;
@@ -358,7 +359,8 @@
       .card { padding: 16px; margin-bottom: 16px; }
       .row-2 { grid-template-columns: 1fr; }
       .map-actions { flex-direction: column; }
-      .nav-btn { font-size: 0.8rem; }
+      .comic-wrapper { padding: 10px; }
+      .balloon { padding: 12px; }
     }
   </style>
 </head>
@@ -384,7 +386,7 @@
           <img id="p-img" src="" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
           <div>
             <h4 id="p-name" style="font-size: 1.05rem; color: var(--primary-dark);">Nome</h4>
-            <p id="p-details" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+            <p id="p-details" style="font-size: 1rem; color: var(--text-muted);"></p>
           </div>
         </div>
         <button class="btn btn-outline" onclick="openProfileModal()">⚙️ Configura Profilo del Cane</button>
@@ -393,8 +395,8 @@
       <div id="commandments-list"></div>
 
       <div class="card" style="background: #fafaf9; border-left: 4px solid #78716c;">
-        <h4 style="font-size: 0.92rem; color: #44403c; margin-bottom: 4px;">🩺 Il Precetto della Saggezza (L'Esperto)</h4>
-        <p style="font-size: 0.8rem; color: #57534e;">
+        <h4 style="font-size: 1rem; color: #44403c; margin-bottom: 4px;">🩺 Il Precetto della Saggezza (L'Esperto)</h4>
+        <p style="font-size: 1rem; color: #44403c;">
           Per difficoltà comportamentali o gestione specifica degli istinti e del calore, affidati sempre a un <strong>Educatore Cinofilo professionista</strong> qualificato.
         </p>
       </div>
@@ -404,7 +406,7 @@
     <div id="tab-mappa" class="tab-content">
       <div class="card">
         <h3 class="card-title">📍 Mappa del Branco & Radar Isolato</h3>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
+        <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 8px;">
           Censimento preventivo delle passeggiate: previene zuffe, rispetta il riposo del vicinato e mappa presenze e femmine in calore.
         </p>
         
@@ -429,18 +431,18 @@
     <div id="tab-gatti" class="tab-content">
       <div class="card" style="border-top: 4px solid var(--cat);">
         <h3 class="card-title" style="color: var(--cat);">🐱 Gli Amici dei Gatti</h3>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+        <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
           Ispirato al <em>IV Comandamento di Kalev</em>: il rispetto sacro per i felini domestici e le colonie dell'isolato. Censire i gatti previene inseguimenti pericolosi e ne facilita il ritrovamento.
         </p>
         <button class="btn btn-cat" onclick="openCatModal()">➕ Registra Gatto di Quartiere</button>
       </div>
       <div id="cats-list">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
             <strong>🐱 Romeo (Soriano Europeo)</strong>
-            <span style="font-size:0.75rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">Gatto d'Appartamento</span>
+            <span style="font-size:0.9rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">Gatto d'Appartamento</span>
           </div>
-          <p style="font-size:0.82rem; color:#475569; margin-top:4px;">Via dei Fiori 12 • Balcone 1° piano. Abituate i cani al non-inseguimento sotto la ringhiera.</p>
+          <p style="font-size:1rem; color:#334155; margin-top:4px;">Via dei Fiori 12 • Balcone 1° piano. Abituate i cani al non-inseguimento sotto la ringhiera.</p>
         </div>
       </div>
     </div>
@@ -449,7 +451,7 @@
     <div id="tab-sos" class="tab-content">
       <div class="card" style="border-left: 4px solid var(--danger); background: #fff5f5;">
         <h4 style="color: var(--danger); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px;">🚨 Radar SOS Smarrimento</h4>
-        <p style="font-size: 0.82rem; color: #7f1d1d; margin-bottom: 12px;">
+        <p style="font-size: 1rem; color: #7f1d1d; margin-bottom: 12px;">
           Lancia un allarme istantaneo ai vicini dell'isolato con foto e coordinate dell'ultimo avvistamento.
         </p>
 
@@ -545,7 +547,7 @@
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('checkin-modal')">&times;</button>
       <h3 class="card-title">➕ Aggiungi al Mio Isolato</h3>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+      <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
         Il tuo cane verrà segnato al centro della mappa: sposta la mappa sulla tua zona prima di salvare.
       </p>
       <form onsubmit="saveCheckin(event)">
@@ -594,7 +596,7 @@
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('heat-modal')">&times;</button>
       <h3 class="card-title" style="color: var(--danger);">🔴 Allerta Femmina in Calore</h3>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+      <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
         Segnala con discrezione la presenza della tua femmina in calore nel raggio dell'isolato. I vicini eviteranno soste prolungate sotto il tuo balcone, scongiurando zuffe e agitazione tra maschi.
       </p>
       <form onsubmit="saveHeatAlert(event)">
@@ -740,7 +742,7 @@
           <div class="media-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="diary-heading">📝 Diario & Note di questo Comandamento</span>
-              <span id="saved-indicator-${c.id}" style="font-size:0.75rem; color:var(--success); display:none;">✓ Salvato</span>
+              <span id="saved-indicator-${c.id}" style="font-size:0.9rem; color:var(--success); display:none;">✓ Salvato</span>
             </div>
 
             <textarea id="note-${c.id}" class="form-control" rows="2" style="margin-top:6px;" aria-label="Diario e note: ${c.titolo}" placeholder="Annota progressi, aneddoti curiosi o comportamenti particolari..." oninput="autoSaveNote(${c.id})"></textarea>
@@ -881,7 +883,7 @@
         html: `<div style="background-color:${color}; width:15px; height:15px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.4);"></div>`,
         iconSize: [15, 15]
       });
-      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${escapeHtml(title)}</strong><br><span style="font-size:0.8rem;">${escapeHtml(desc)}</span>`);
+      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${escapeHtml(title)}</strong><br><span style="font-size:1rem;">${escapeHtml(desc)}</span>`);
     }
 
     function openProfileModal() { document.getElementById('profile-modal').classList.add('active'); }
@@ -908,11 +910,11 @@
       getStored('dogapp_cats').forEach(c => {
         list.insertAdjacentHTML('beforeend', `
           <div class="card cat-saved">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
               <strong>🐱 ${escapeHtml(c.name)}</strong>
-              <span style="font-size:0.75rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">${escapeHtml(c.kind)}</span>
+              <span style="font-size:0.9rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">${escapeHtml(c.kind)}</span>
             </div>
-            <p style="font-size:0.82rem; color:#475569; margin-top:4px;">${escapeHtml(c.place)}</p>
+            <p style="font-size:1rem; color:#334155; margin-top:4px;">${escapeHtml(c.place)}</p>
           </div>`);
       });
     }
