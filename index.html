@@ -518,6 +518,55 @@
     </div>
   </div>
 
+  <!-- MODAL: Check-in cane sulla mappa -->
+  <div id="checkin-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('checkin-modal')">&times;</button>
+      <h3 class="card-title">➕ Aggiungi al Mio Isolato</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+        Il tuo cane verrà segnato al centro della mappa: sposta la mappa sulla tua zona prima di salvare.
+      </p>
+      <form onsubmit="saveCheckin(event)">
+        <div class="form-group">
+          <label>Nome e razza:</label>
+          <input type="text" id="checkin-name" class="form-control" placeholder="Es. Whisky (Barboncino)" required>
+        </div>
+        <div class="form-group">
+          <label>Note (carattere, orari delle passeggiate):</label>
+          <input type="text" id="checkin-notes" class="form-control" placeholder="Es. Socievole. Passeggiate: 08:00 e 19:30">
+        </div>
+        <button type="submit" class="btn btn-primary">Salva sulla Mappa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Registra Gatto -->
+  <div id="cat-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('cat-modal')">&times;</button>
+      <h3 class="card-title" style="color: var(--cat);">🐱 Registra Gatto di Quartiere</h3>
+      <form onsubmit="saveCat(event)">
+        <div class="form-group">
+          <label>Nome e razza:</label>
+          <input type="text" id="cat-name" class="form-control" placeholder="Es. Romeo (Soriano Europeo)" required>
+        </div>
+        <div class="form-group">
+          <label>Tipo:</label>
+          <select id="cat-kind" class="form-control">
+            <option value="Gatto d'Appartamento">Gatto d'Appartamento</option>
+            <option value="Gatto di Cortile">Gatto di Cortile</option>
+            <option value="Colonia Felina">Colonia Felina</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Dove si trova di solito:</label>
+          <input type="text" id="cat-place" class="form-control" placeholder="Es. Via dei Fiori 12 • Balcone 1° piano" required>
+        </div>
+        <button type="submit" class="btn btn-cat">Registra Gatto</button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Calore -->
   <div id="heat-modal" class="modal">
     <div class="modal-content">
@@ -633,6 +682,16 @@
         guida: "L'equilibrio nasce da abitudini prevedibili, attività olfattiva, movimento e riposo. Il cane è un compagno di vita che arricchisce la nostra esistenza."
       }
     ];
+
+    const SHARE_URL = 'https://avvstancamarcello.github.io/dog-app/';
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function getStored(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
+    }
 
     function renderCommandments() {
       const container = document.getElementById('commandments-list');
@@ -755,9 +814,9 @@
     function shareCard(id) {
       const c = COMANDAMENTI.find(item => item.id === id);
       const note = localStorage.getItem(`dogapp_note_${id}`) || "";
-      const text = `🐾 Il Patto di Fratellanza — ${c.titolo}\n"${c.fumetto}"\n\nI nostri progressi: ${note}\n\nUnisciti al Branco: [suspicious link removed]`;
+      const text = `🐾 Il Patto di Fratellanza — ${c.titolo}\n"${c.fumetto}"\n\nI nostri progressi: ${note}\n\nUnisciti al Branco: ${SHARE_URL}`;
       if (navigator.share) {
-        navigator.share({ title: 'DogApp — Il Patto di Fratellanza', text: text, url: '[suspicious link removed]' });
+        navigator.share({ title: 'DogApp — Il Patto di Fratellanza', text: text, url: SHARE_URL });
       } else {
         navigator.clipboard.writeText(text);
         alert("Scheda copiata negli appunti! Condividila su WhatsApp o social.");
@@ -772,6 +831,7 @@
       addMapMarker(41.9032, 12.4960, '🐕 Whisky (Barboncino)', 'Maschio, socievole. Passeggiate: 08:00 e 19:30', 'dog');
       addMapMarker(41.9022, 12.4975, '⚠️ Maya (Pastore Tedesco)', '🔴 IN CALORE per 14 giorni. Prestare attenzione.', 'heat');
       addMapMarker(41.9038, 12.4950, '🐱 Nerone (Gatto Europeo)', 'Gatto cortile civico 14.', 'cat');
+      getStored('dogapp_dogs').forEach(d => addMapMarker(d.lat, d.lng, d.title, d.desc, 'dog'));
 
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(pos => {
@@ -793,11 +853,55 @@
         html: `<div style="background-color:${color}; width:15px; height:15px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.4);"></div>`,
         iconSize: [15, 15]
       });
-      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${title}</strong><br><span style="font-size:0.8rem;">${desc}</span>`);
+      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${escapeHtml(title)}</strong><br><span style="font-size:0.8rem;">${escapeHtml(desc)}</span>`);
     }
 
     function openProfileModal() { document.getElementById('profile-modal').classList.add('active'); }
     function openHeatModal() { document.getElementById('heat-modal').classList.add('active'); }
+    function openCheckinModal() { document.getElementById('checkin-modal').classList.add('active'); }
+    function openCatModal() { document.getElementById('cat-modal').classList.add('active'); }
+
+    function saveCheckin(e) {
+      e.preventDefault();
+      const title = document.getElementById('checkin-name').value.trim();
+      const desc = document.getElementById('checkin-notes').value.trim();
+      const c = map.getCenter();
+      const dogs = getStored('dogapp_dogs');
+      dogs.push({ lat: c.lat, lng: c.lng, title: '🐕 ' + title, desc: desc || 'Cane del quartiere.' });
+      localStorage.setItem('dogapp_dogs', JSON.stringify(dogs));
+      addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
+      e.target.reset();
+      closeModal('checkin-modal');
+    }
+
+    function renderCats() {
+      const list = document.getElementById('cats-list');
+      list.querySelectorAll('.cat-saved').forEach(el => el.remove());
+      getStored('dogapp_cats').forEach(c => {
+        list.insertAdjacentHTML('beforeend', `
+          <div class="card cat-saved">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>🐱 ${escapeHtml(c.name)}</strong>
+              <span style="font-size:0.75rem; background:#ede9fe; color:#6b21a8; padding:2px 8px; border-radius:12px;">${escapeHtml(c.kind)}</span>
+            </div>
+            <p style="font-size:0.82rem; color:#475569; margin-top:4px;">${escapeHtml(c.place)}</p>
+          </div>`);
+      });
+    }
+
+    function saveCat(e) {
+      e.preventDefault();
+      const cats = getStored('dogapp_cats');
+      cats.push({
+        name: document.getElementById('cat-name').value.trim(),
+        kind: document.getElementById('cat-kind').value,
+        place: document.getElementById('cat-place').value.trim()
+      });
+      localStorage.setItem('dogapp_cats', JSON.stringify(cats));
+      renderCats();
+      e.target.reset();
+      closeModal('cat-modal');
+    }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
     function saveProfile(e) {
@@ -852,6 +956,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderCommandments();
+      renderCats();
       loadSavedNotes();
       updateProfileView();
       initMap();
