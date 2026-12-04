@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dogapp-shell-v10';
+const CACHE_NAME = 'dogapp-shell-v11';
 const SHELL = ['./', './index.html', './bio.html', './legge.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -18,9 +18,9 @@ self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request).then(response => {
       const path = new URL(event.request.url).pathname;
-      const shellPaths = [new URL('./', self.location).pathname, new URL('./index.html', './bio.html', self.location).pathname];
+      const shellPaths = [new URL('./', self.location).pathname, new URL('./index.html', self.location).pathname];
       if (response.ok && shellPaths.includes(path)) {
-        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put('./index.html', './bio.html', response.clone())));
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put('./index.html', response.clone())));
       }
       return response;
     }).catch(() => caches.match('./index.html')));
