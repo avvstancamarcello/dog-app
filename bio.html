@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#78350f">
+  <title>DogApp — Bio e obiettivi</title>
+  <style>
+    :root { --brown: #78350f; --bg: #d2b48c; --card: #fffdf8; --text: #1f2937; --muted: #475569; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+    header { background: var(--brown); color: #fff; padding: 16px; text-align: center; }
+    header h1 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem); }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    section { background: var(--card); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+    h2 { margin: 0 0 10px; font-size: 1.2em; color: var(--brown); }
+    blockquote { margin: 0 0 14px; padding: 12px 14px; border-left: 4px solid var(--brown); background: #fef3c7; font-weight: 600; }
+    ol { margin: 0; padding-left: 1.4em; }
+    li { margin-bottom: 10px; }
+    p { margin: 0 0 10px; }
+    a { color: var(--brown); font-weight: 600; }
+    .back { display: block; text-align: center; padding: 14px; background: var(--brown); color: #fff; border-radius: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header><h1>🐕 DogApp</h1></header>
+  <main>
+    <section>
+      <h2>Piattaforma partecipata per la convivenza urbana a 6 zampe</h2>
+      <blockquote>Un'anagrafe geo-residenziale di quartiere nata dall'insegnamento etologico di Kalev per vivere l'isolato in sicurezza, armonia e rispetto reciproco.</blockquote>
+    </section>
+
+    <section>
+      <h2>🎯 I pilastri del progetto</h2>
+      <ol>
+        <li>📜 <strong>Educazione etologica familiare:</strong> i 12 Comandamenti di Kalev per una crescita serena in casa e nel territorio.</li>
+        <li>📍 <strong>Censimento dell'isolato e orari degli incontri:</strong> mappa dei cani residenti (taglia, sesso, carattere) e fasce orarie delle passeggiate abituali, per pianificare uscite tranquille.</li>
+        <li>🔴 <strong>Traccia calore femmine in corso:</strong> radar preventivo temporaneo per evitare zuffe e disagi tra maschi interi nel vicinato.</li>
+        <li>🐱 <strong>Prevenzione conflitti cani-gatti:</strong> mappatura dei felini residenti (balconi, cortili, colonie) per scongiurare inseguimenti.</li>
+        <li>🚨 <strong>Allerta smarrimenti:</strong> rete di soccorso e ricongiungimento tempestivo, geolocalizzata nel raggio dell'isolato.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>🔒 Privacy</h2>
+      <p>Foto e nome dell'animale sono pubblicati solo con il consenso dell'utente. Nome, cognome ed email del proprietario non sono mai pubblici. La residenza del cane (via e città) si dichiara esplicitamente e può essere modificata solo da chi lo ha registrato o da chi conosce il PIN consegnato alla registrazione.</p>
+    </section>
+
+    <section>
+      <h2>📲 Uso offline</h2>
+      <p>DogApp può essere aggiunta alla schermata iniziale dal menu del browser. Dopo la prima visita online, la pagina e le note salvate sono disponibili anche offline; la mappa richiede una connessione.</p>
+    </section>
+
+    <a class="back" href="./">← Torna all'app</a>
+  </main>
+</body>
+</html>
