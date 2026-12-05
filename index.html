@@ -134,6 +134,7 @@
       margin: 0 auto;
       padding: 16px;
       width: 100%;
+      min-width: 0;
       flex: 1 0 auto;
     }
     .tab-content { display: none; }
@@ -255,6 +256,7 @@
     }
     .form-control, select, textarea {
       width: 100%;
+      min-width: 0;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -271,7 +273,7 @@
     .form-control::placeholder, textarea::placeholder { color: #665449; opacity: 1; }
     .row-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 10px;
     }
 
@@ -399,7 +401,7 @@
       outline-offset: 3px;
     }
     .map-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
     .svc-grid .btn { width: 100%; }
     .result-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 1rem; }
     .result-item small { display: block; color: var(--text-muted); font-size: 1rem; }
@@ -411,7 +413,6 @@
       header { padding: 10px 8px 6px; }
       .container { padding: 12px; }
       .card { padding: 16px; margin-bottom: 16px; }
-      .row-2 { grid-template-columns: 1fr; }
       .map-actions { flex-direction: column; }
       .comic-wrapper { padding: 10px; }
       .balloon { padding: 12px; }
