@@ -415,6 +415,14 @@
         <span class="icon">🚨</span>
         <span>SOS</span>
       </button>
+      <button class="nav-btn" onclick="location.href='bio.html'">
+        <span class="icon">ℹ️</span>
+        <span>Chi siamo</span>
+      </button>
+      <button class="nav-btn" onclick="location.href='legge.html'">
+        <span class="icon">⚖️</span>
+        <span>Angolo della Legge</span>
+      </button>
     </div>
   </header>
 
@@ -493,10 +501,9 @@
           <div class="legend-item"><span class="dot dot-danger"></span> ⚠️ Pericolo</div>
         </div>
 
-        <p style="font-size: 1rem; margin: 10px 0;"><a href="bio.html">ℹ️ Chi siamo e obiettivi dell'App (Bio)</a> • <a href="legge.html">⚖️ Angolo della Legge</a></p>
-
         <div class="map-actions">
           <button id="map-checkin" class="btn btn-primary" onclick="openCheckinModal()">➕ Aggiungi al Mio Isolato</button>
+          <button class="btn btn-cat" onclick="openCatModal()">➕ Registra Gatto di Quartiere</button>
           <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="openHeatModal()">🔴 Allerta Calore</button>
           <button id="inbox-btn" class="btn btn-outline" onclick="openInbox()" hidden>📬 Messaggi</button>
         </div>
@@ -531,7 +538,6 @@
         <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
           Ispirato al <em>IV Comandamento di Kalev</em>: il rispetto sacro per i felini domestici e le colonie dell'isolato. Censire i gatti previene inseguimenti pericolosi e ne facilita il ritrovamento.
         </p>
-        <button class="btn btn-cat" onclick="openCatModal()">➕ Registra Gatto di Quartiere</button>
       </div>
       <div id="cats-list">
         <div class="card">
