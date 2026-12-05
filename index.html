@@ -407,9 +407,9 @@
         <span class="icon">🗺️</span>
         <span>Mappa</span>
       </button>
-      <button class="nav-btn" onclick="switchTab('tab-gatti', this)">
-        <span class="icon">🐱</span>
-        <span>Gatti</span>
+      <button class="nav-btn" onclick="openCheckinModal()">
+        <span class="icon">🐶</span>
+        <span>Registra cane</span>
       </button>
       <button class="nav-btn" onclick="switchTab('tab-sos', this)">
         <span class="icon">🚨</span>
@@ -471,9 +471,15 @@
         <p id="map-unavailable" hidden>La mappa non è disponibile. Verifica la connessione a Internet e ricarica la pagina.</p>
 
         <form class="place-filter" onsubmit="searchPets(event)">
-          <div class="form-group">
-            <label for="f-city">Città / Comune:</label>
-            <input type="text" id="f-city" class="form-control" maxlength="80" placeholder="Es. Roma">
+          <div class="row-2">
+            <div class="form-group">
+              <label for="f-city">Città / Comune:</label>
+              <input type="text" id="f-city" class="form-control" maxlength="80" placeholder="Es. Roma">
+            </div>
+            <div class="form-group">
+              <label for="f-street">Via / Piazza:</label>
+              <input type="text" id="f-street" class="form-control" maxlength="120" placeholder="Es. Via Roma">
+            </div>
           </div>
           <div class="row-2">
             <div class="form-group">
@@ -502,8 +508,8 @@
         </div>
 
         <div class="map-actions">
-          <button id="map-checkin" class="btn btn-primary" onclick="openCheckinModal()">➕ Aggiungi al Mio Isolato</button>
-          <button class="btn btn-cat" onclick="openCatModal()">➕ Registra Gatto di Quartiere</button>
+          <button id="map-checkin" class="btn btn-primary" onclick="openCheckinModal()">➕ Aggiungi il mio cane alla mappa</button>
+          <button class="btn btn-cat" onclick="openCatModal()">🐱 Registra Gatto di Quartiere</button>
           <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="openHeatModal()">🔴 Allerta Calore</button>
           <button id="inbox-btn" class="btn btn-outline" onclick="openInbox()" hidden>📬 Messaggi</button>
         </div>
@@ -629,7 +635,7 @@
   <div id="checkin-modal" class="modal">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('checkin-modal')">&times;</button>
-      <h3 class="card-title">➕ Aggiungi al Mio Isolato</h3>
+      <h3 class="card-title">➕ Aggiungi il mio cane alla mappa</h3>
       <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
         Indica via e città di residenza del cane: non serve essere sul posto. Se li lasci vuoti, il cane verrà segnato al centro della mappa.
         <br><a href="bio.html#geolocalizza" target="_blank" rel="noopener">📍 Come geolocalizzare il cane (istruzioni)</a>
@@ -1323,7 +1329,7 @@
 
     function getPetFilters() {
       const v = id => document.getElementById(id).value.trim();
-      return { city: v('f-city'), neigh: v('f-neigh'), bld: v('f-bld') };
+      return { city: v('f-city'), street: v('f-street'), neigh: v('f-neigh'), bld: v('f-bld') };
     }
 
     function searchPets(e) {
@@ -1332,7 +1338,7 @@
     }
 
     function resetPetSearch() {
-      ['f-city', 'f-neigh', 'f-bld'].forEach(id => { document.getElementById(id).value = ''; });
+      ['f-city', 'f-street', 'f-neigh', 'f-bld'].forEach(id => { document.getElementById(id).value = ''; });
       renderPetGallery();
     }
 
@@ -1340,18 +1346,18 @@
       const gallery = document.getElementById('pet-gallery');
       const status = document.getElementById('gallery-status');
       const f = getPetFilters();
-      const filtered = !!(f.city || f.neigh || f.bld);
+      const filtered = !!(f.city || f.street || f.neigh || f.bld);
       let pets;
       if (filtered) {
         if (sb) {
           const { data, error } = await sb.rpc('search_pets', {
-            p_city: f.city || null, p_neighborhood: f.neigh || null, p_building: f.bld || null, p_limit: 8
+            p_city: f.city || null, p_street: f.street || null, p_neighborhood: f.neigh || null, p_building: f.bld || null, p_limit: 8
           });
           if (error) { console.error(error); status.textContent = 'Ricerca non riuscita: ' + (error.message || 'errore'); return; }
           pets = data || [];
         } else {
           const m = (val, q) => !q || (val || '').toLowerCase().includes(q.toLowerCase());
-          pets = getStored('dogapp_gallery').reverse().filter(p => m(p.city, f.city) && m(p.neighborhood, f.neigh) && m(p.building, f.bld)).slice(0, 8);
+          pets = getStored('dogapp_gallery').reverse().filter(p => m(p.city, f.city) && m(p.street, f.street) && m(p.neighborhood, f.neigh) && m(p.building, f.bld)).slice(0, 8);
         }
         status.textContent = pets.length ? `Trovati: ${pets.length}` : 'Nessun cane o gatto registrato con questi filtri.';
         const first = pets.find(p => p.lat != null);
