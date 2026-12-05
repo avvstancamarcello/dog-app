@@ -868,6 +868,20 @@
           <input type="text" id="checkin-notes" class="form-control" placeholder="Es. Socievole. Passeggiate: 08:00 e 19:30">
         </div>
         <div class="form-group">
+          <label for="checkin-vet-name">Veterinario o struttura (facoltativo):</label>
+          <input type="text" id="checkin-vet-name" class="form-control" maxlength="100" placeholder="Nome del veterinario o della struttura">
+        </div>
+        <div class="form-group">
+          <label for="checkin-vet-phone">Telefono professionale del veterinario:</label>
+          <input type="tel" id="checkin-vet-phone" class="form-control" maxlength="25" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label style="display:flex; gap:8px; align-items:flex-start;">
+            <input type="checkbox" id="checkin-vet-consent">
+            <span>Confermo di avere l'accordo del veterinario per pubblicare il suo nome e recapito professionale nella scheda del cane, per facilitarne il ritrovamento.</span>
+          </label>
+        </div>
+        <div class="form-group">
           <label>Sei il proprietario? N° anagrafe canina / microchip (facoltativo):</label>
           <input type="text" id="checkin-chip" class="form-control" inputmode="numeric" maxlength="20" placeholder="Es. 380260000000000">
         </div>
@@ -935,6 +949,10 @@
         </div>
         <button type="submit" class="btn btn-primary">Aggiorna residenza</button>
       </form>
+      <form onsubmit="removeVetContact(event)" style="margin-top:12px;">
+        <p>Per rimuovere il recapito del veterinario dalla scheda pubblica, usa il PIN sopra se necessario.</p>
+        <button type="submit" class="btn btn-outline">Rimuovi recapito veterinario</button>
+      </form>
     </div>
   </div>
 
@@ -944,6 +962,7 @@
       <button class="modal-close" onclick="closeModal('pet-modal')">&times;</button>
       <h3 class="card-title">🐾 <span id="pet-modal-name"></span></h3>
       <p id="pet-modal-status" style="margin-bottom:10px;"></p>
+      <p id="pet-modal-vet" style="margin-bottom:10px;" hidden></p>
       <input type="hidden" id="pet-modal-id">
       <form onsubmit="sendContact(event)">
         <div class="form-group">
@@ -1593,7 +1612,20 @@
     function openOwnerModal(id, name) {
       document.getElementById('owner-pet-id').value = id;
       document.getElementById('owner-pet-name').textContent = name;
+      document.getElementById('owner-pin').value = '';
       document.getElementById('owner-modal').classList.add('active');
+    }
+
+    async function removeVetContact(e) {
+      e.preventDefault();
+      const { data, error } = await sb.rpc('remove_pet_vet_contact', {
+        p_id: document.getElementById('owner-pet-id').value,
+        p_pin: document.getElementById('owner-pin').value.trim() || null
+      });
+      if (error) { alert('Recapito non rimosso: ' + (error.message || 'errore sconosciuto')); return; }
+      if (!data) { alert('Recapito non rimosso: controlla il PIN. Dopo 5 errori il blocco dura 15 minuti.'); return; }
+      alert('Recapito veterinario rimosso.');
+      closeModal('owner-modal');
     }
 
     async function saveResidence(e) {
@@ -1621,13 +1653,38 @@
     }
 
     // --- Contatto anonimo tra proprietari ---
-    function openPetModal(id, name, status) {
+    async function openPetModal(id, name, status) {
       document.getElementById('pet-modal-id').value = id;
       document.getElementById('pet-modal-name').textContent = name;
       document.getElementById('pet-modal-status').innerHTML = status === 'v'
         ? '<span class="badge ok">✓ Profilo verificato</span>'
         : status === 'r' ? '<span class="badge">⏳ Verifica in corso</span>' : '<span class="badge">Profilo non verificato</span>';
+      const vet = document.getElementById('pet-modal-vet');
+      vet.hidden = true;
+      vet.textContent = '';
       document.getElementById('pet-modal').classList.add('active');
+      const { data, error } = await sb.rpc('get_pet_vet_contact', { p_id: id });
+      if (document.getElementById('pet-modal-id').value !== id) return;
+      if (error) {
+        console.error('Recapito veterinario non disponibile:', error);
+        vet.textContent = 'Recapito veterinario non disponibile al momento.';
+        vet.hidden = false;
+        return;
+      }
+      if (data && data.length) {
+        const contact = data[0];
+        const phone = safeTel(contact.phone);
+        vet.textContent = 'Veterinario: ' + contact.name + ' — ';
+        if (phone) {
+          const link = document.createElement('a');
+          link.href = 'tel:' + phone.replace(/[^0-9+]/g, '');
+          link.textContent = phone;
+          vet.appendChild(link);
+        } else {
+          vet.append(document.createTextNode('telefono non valido'));
+        }
+        vet.hidden = false;
+      }
     }
 
     function openOwnerFromPet() {
@@ -1902,6 +1959,18 @@
       const city = document.getElementById('checkin-city').value.trim();
       const neigh = document.getElementById('checkin-neigh').value.trim();
       const bld = document.getElementById('checkin-bld').value.trim();
+      const vetName = document.getElementById('checkin-vet-name').value.trim();
+      const vetPhone = document.getElementById('checkin-vet-phone').value.trim();
+      const vetConsent = document.getElementById('checkin-vet-consent').checked;
+      const hasVet = !!(vetName || vetPhone || vetConsent);
+      if (hasVet && (!vetName || !safeTel(vetPhone) || vetPhone.replace(/\D/g, '').length < 6 || !vetConsent || !consent)) {
+        alert('Per pubblicare il veterinario servono nome, telefono professionale valido, accordo del veterinario e consenso alla pubblicazione della scheda del cane.');
+        return;
+      }
+      if (hasVet && !sb) {
+        alert('Il recapito veterinario richiede il database condiviso, attualmente non disponibile. Riprova più tardi.');
+        return;
+      }
       let c = map.getCenter();
       if (street || city) {
         const found = await geocodeAddress(street, city);
@@ -1921,12 +1990,14 @@
       }
       const img = consent && file ? await resizeImage(file) : null;
       if (sb) {
-        const { data, error } = await sb.rpc('register_pet', {
+        const params = {
           p_name: title, p_notes: desc || null, p_street: street || null, p_city: city || null,
           p_lat: c.lat, p_lng: c.lng, p_photo: img, p_consent: consent,
           p_microchip: chip, p_email: email, p_verify: verify,
           p_neighborhood: neigh || null, p_building: bld || null
-        });
+        };
+        if (hasVet) Object.assign(params, { p_vet_name: vetName, p_vet_phone: vetPhone, p_vet_consent: vetConsent });
+        const { data, error } = await sb.rpc(hasVet ? 'register_pet_with_vet' : 'register_pet', params);
         if (error) { console.error(error); alert('Registrazione non riuscita: ' + (error.message || 'errore sconosciuto')); return; }
         addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
         alert(`Cane registrato. Conserva il tuo PIN: ${data[0].pin}\nServe per modificare la residenza da un altro dispositivo.`);

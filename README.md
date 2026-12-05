@@ -21,6 +21,8 @@ DogApp può essere aggiunta alla schermata iniziale dal menu del browser su un d
 ### Database condiviso (Supabase)
 Per rendere pubbliche le foto e la mappa tra tutti gli utenti: creare un progetto Supabase (regione UE), abilitare *Anonymous sign-ins*, eseguire `supabase/schema.sql` e poi `supabase/schema_v2.sql` (profili verificati, messaggi anonimi tra proprietari, professionisti: veterinari, addestratori, tolettatori, dog sitter) e `supabase/schema_v3.sql` (calendario delle esposizioni canine) e `supabase/schema_v4.sql` (link giuridici dell'Angolo della Legge: si aggiungono dal Table Editor, tabella `legal_links`) e `supabase/schema_v5.sql` (quartiere e condominio degli animali, ricerca del branco per città, quartiere, edificio) e `supabase/schema_v6.sql` (ricerca anche per via/piazza) e inserire `SUPABASE_URL` e `SUPABASE_ANON_KEY` in `index.html`. Senza queste chiavi l'app funziona solo con i dati locali del browser.
 
+Per abilitare il recapito veterinario eseguire anche `supabase/schema_v7.sql` nel SQL Editor. Il nome e telefono professionale sono facoltativi e pubblici solo sulle schede pubbliche, dopo conferma dell'accordo del veterinario; possono essere rimossi dal registrante o con il PIN. Senza database condiviso non è possibile pubblicarli.
+
 La residenza del cane (via e città) si dichiara esplicitamente e può essere modificata solo dal registrante o da chi conosce il PIN consegnato alla registrazione (blocco di 15 minuti dopo 5 tentativi errati). Foto e nome sono pubblicati solo con il consenso dell'utente; nome, cognome ed email del proprietario non sono mai pubblici.
 
 
