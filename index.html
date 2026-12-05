@@ -101,6 +101,7 @@
       transition: all 0.2s ease;
     }
     .nav-btn .icon { font-size: min(84px, 20vw); line-height: 1; }
+    .nav-btn .label-lg { font-size: 1.3rem; line-height: 1.15; overflow-wrap: anywhere; }
     .nav-btn.active { color: #fde68a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     .container {
@@ -406,10 +407,11 @@
       <button class="nav-btn" onclick="switchTab('tab-mappa', this)">
         <span class="icon">🗺️</span>
         <span>Mappa</span>
+        <span>Cerca Cani Amici</span>
       </button>
       <button class="nav-btn" onclick="openCheckinModal()">
         <span class="icon">🐶</span>
-        <span>Registra cane</span>
+        <span>Aggiungi il tuo</span>
       </button>
       <button class="nav-btn" onclick="switchTab('tab-sos', this)">
         <span class="icon">🚨</span>
@@ -417,11 +419,11 @@
       </button>
       <button class="nav-btn" onclick="location.href='bio.html'">
         <span class="icon">ℹ️</span>
-        <span>Chi siamo</span>
+        <span class="label-lg">Chi siamo</span>
       </button>
       <button class="nav-btn" onclick="location.href='legge.html'">
         <span class="icon">⚖️</span>
-        <span>Angolo della Legge</span>
+        <span class="label-lg">Angolo della Legge</span>
       </button>
     </div>
   </header>
