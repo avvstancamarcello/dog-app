@@ -11,6 +11,9 @@
 
 🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
 
+### Layout responsive
+Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su due righe da tre pulsanti, mentre su desktop i sei pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
+
 ### Installazione e uso offline
 DogApp può essere aggiunta alla schermata iniziale dal menu del browser su un dispositivo compatibile. Dopo la prima visita online, la pagina e le note salvate nel browser sono disponibili anche offline. La mappa e i suoi dati esterni richiedono una connessione; font e altri contenuti esterni potrebbero non essere disponibili offline. L'installazione e il funzionamento offline richiedono HTTPS o localhost.
 
