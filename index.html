@@ -71,13 +71,16 @@
       justify-content: center;
       gap: 8px;
     }
+    .hero-top { display: flex; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; }
+    .hero-top h1 { flex-shrink: 0; justify-content: flex-start; }
     header p {
-      font-size: min(1.1rem, 3.4vw);
+      font-size: min(2.2rem, 6.8vw);
       font-weight: 700;
+      line-height: 1.1;
       color: #fff;
-      white-space: nowrap;
       margin-top: 4px;
     }
+    .hero-top p { margin-top: 0; }
 
     /* Hero navigation */
     .nav-bar {
@@ -401,8 +404,11 @@
 <body>
 
   <header>
-    <h1>🐾 DogApp</h1>
-    <p>Crea l'Anagrafe di Quartiere &amp; firma il Patto di Fratellanza</p>
+    <div class="hero-top">
+      <h1>🐾 DogApp</h1>
+      <p>Crea la Mappa anagrafe del tuo quartiere</p>
+    </div>
+    <p>Firma il Patto di Fratellanza con il tuo cane</p>
     <div class="nav-bar">
       <button class="nav-btn active" onclick="switchTab('tab-comandamenti', this)">
         <span class="icon">📜</span>
