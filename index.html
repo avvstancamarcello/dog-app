@@ -72,7 +72,8 @@
       gap: 8px;
     }
     header p {
-      font-size: 1rem;
+      font-size: min(1rem, 3.1vw);
+      white-space: nowrap;
       margin-top: 4px;
     }
 
@@ -399,7 +400,7 @@
 
   <header>
     <h1>🐾 DogApp</h1>
-    <p>Il Patto di Fratellanza & Anagrafe di Quartiere</p>
+    <p>Crea l'Anagrafe di Quartiere &amp; firma il Patto di Fratellanza</p>
     <div class="nav-bar">
       <button class="nav-btn active" onclick="switchTab('tab-comandamenti', this)">
         <span class="icon">📜</span>
