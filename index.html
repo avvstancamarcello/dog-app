@@ -71,10 +71,11 @@
       justify-content: center;
       gap: 8px;
     }
-    .hero-top { display: flex; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; }
-    .hero-top h1 { flex-shrink: 0; justify-content: flex-start; }
+    .hero-top { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+    .hero-top h1 { flex-shrink: 0; justify-content: center; }
     header p {
-      font-size: min(1.6rem, 4.2vw);
+      font-size: min(1.6rem, 4vw);
+      text-align: center;
       font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
@@ -406,10 +407,10 @@
 
   <header>
     <div class="hero-top">
-      <h1>🐾 DogApp</h1>
+      <h1>DogApp</h1>
       <p>Crea la Mappa Amici del tuo Comune</p>
     </div>
-    <p>Firma il Patto di Fratellanza con il tuo cane</p>
+    <p>Firma il Patto di Fratellanza con il tuo cane 🐾</p>
     <div class="nav-bar">
       <button class="nav-btn active" onclick="switchTab('tab-comandamenti', this)">
         <span class="icon">📜</span>
