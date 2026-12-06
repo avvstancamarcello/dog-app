@@ -953,6 +953,14 @@
         <p>Per rimuovere il recapito del veterinario dalla scheda pubblica, usa il PIN sopra se necessario.</p>
         <button type="submit" class="btn btn-outline">Rimuovi recapito veterinario</button>
       </form>
+      <form onsubmit="deletePet(event)" style="margin-top:12px;">
+        <p>Per cancellare definitivamente la scheda, la foto, i messaggi e il recapito veterinario, inserisci il PIN qui sotto.</p>
+        <div class="form-group">
+          <label for="delete-pet-pin">PIN della scheda:</label>
+          <input type="password" id="delete-pet-pin" class="form-control" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Cancella il cane</button>
+      </form>
     </div>
   </div>
 
@@ -1447,6 +1455,7 @@
     }
 
     let map;
+    const remotePetMarkers = new Map();
     function initMap() {
       if (typeof L === 'undefined') {
         document.getElementById('map').hidden = true;
@@ -1485,7 +1494,7 @@
         html: `<div style="background-color:${color}; width:15px; height:15px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.4);"></div>`,
         iconSize: [15, 15]
       });
-      L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${escapeHtml(title)}</strong><br><span style="font-size:1rem;">${escapeHtml(desc)}</span>`);
+      return L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup(`<strong>${escapeHtml(title)}</strong><br><span style="font-size:1rem;">${escapeHtml(desc)}</span>`);
     }
 
     function openProfileModal() { document.getElementById('profile-modal').classList.add('active'); }
@@ -1540,8 +1549,11 @@
 
     async function loadRemoteMarkers() {
       if (!sb || !map) return;
-      const { data } = await sb.from('pets').select('name,notes,lat,lng').eq('consent', true).limit(500);
-      (data || []).forEach(d => addMapMarker(d.lat, d.lng, '🐕 ' + d.name, d.notes || 'Cane del quartiere.', 'dog'));
+      const { data, error } = await sb.from('pets').select('id,name,notes,lat,lng').eq('consent', true).limit(500);
+      if (error) { console.error('Caricamento segnaposto non riuscito:', error); return; }
+      remotePetMarkers.forEach(marker => marker.remove());
+      remotePetMarkers.clear();
+      (data || []).forEach(d => remotePetMarkers.set(d.id, addMapMarker(d.lat, d.lng, '🐕 ' + d.name, d.notes || 'Cane del quartiere.', 'dog')));
     }
 
     function getPetFilters() {
@@ -1613,7 +1625,36 @@
       document.getElementById('owner-pet-id').value = id;
       document.getElementById('owner-pet-name').textContent = name;
       document.getElementById('owner-pin').value = '';
+      document.getElementById('delete-pet-pin').value = '';
       document.getElementById('owner-modal').classList.add('active');
+    }
+
+    async function deletePet(e) {
+      e.preventDefault();
+      const pin = document.getElementById('delete-pet-pin').value.trim();
+      if (!/^\d{6}$/.test(pin)) { alert('Inserisci il PIN di 6 cifre.'); return; }
+      if (!confirm('Cancellare definitivamente la scheda del cane, la foto e i dati collegati? Questa operazione non può essere annullata.')) return;
+      const button = e.target.querySelector('button[type="submit"]');
+      button.disabled = true;
+      const id = document.getElementById('owner-pet-id').value;
+      let result;
+      try {
+        result = await sb.rpc('delete_pet_with_pin', { p_id: id, p_pin: pin });
+      } catch (error) {
+        console.error('Cancellazione non riuscita:', error);
+        alert('Cancellazione non riuscita: verifica la connessione e riprova.');
+        return;
+      } finally {
+        button.disabled = false;
+      }
+      if (result.error) { alert('Cancellazione non riuscita: ' + (result.error.message || 'errore sconosciuto')); return; }
+      if (!result.data) { alert('Cancellazione non riuscita: verifica il PIN. Dopo 5 errori il blocco dura 15 minuti.'); return; }
+      const marker = remotePetMarkers.get(id);
+      if (marker) { marker.remove(); remotePetMarkers.delete(id); }
+      e.target.reset();
+      closeModal('owner-modal');
+      alert('Scheda del cane cancellata.');
+      await renderPetGallery();
     }
 
     async function removeVetContact(e) {
@@ -1999,7 +2040,7 @@
         if (hasVet) Object.assign(params, { p_vet_name: vetName, p_vet_phone: vetPhone, p_vet_consent: vetConsent });
         const { data, error } = await sb.rpc(hasVet ? 'register_pet_with_vet' : 'register_pet', params);
         if (error) { console.error(error); alert('Registrazione non riuscita: ' + (error.message || 'errore sconosciuto')); return; }
-        addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog');
+        if (consent && map) remotePetMarkers.set(data[0].id, addMapMarker(c.lat, c.lng, '🐕 ' + title, desc || 'Cane del quartiere.', 'dog'));
         alert(`Cane registrato. Conserva il tuo PIN: ${data[0].pin}\nServe per modificare la residenza da un altro dispositivo.`);
         renderPetGallery();
       } else {

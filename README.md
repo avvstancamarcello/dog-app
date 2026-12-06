@@ -23,6 +23,8 @@ Per rendere pubbliche le foto e la mappa tra tutti gli utenti: creare un progett
 
 Per abilitare il recapito veterinario eseguire anche `supabase/schema_v7.sql` nel SQL Editor. Il nome e telefono professionale sono facoltativi e pubblici solo sulle schede pubbliche, dopo conferma dell'accordo del veterinario; possono essere rimossi dal registrante o con il PIN. Senza database condiviso non è possibile pubblicarli.
 
+Per consentire la cancellazione delle schede eseguire anche `supabase/schema_v8.sql`. Dalla foto del cane nella galleria, scegliere «Sono il proprietario», inserire il PIN e confermare la cancellazione definitiva. Vengono eliminati anche foto, dati privati, recapito veterinario e messaggi collegati.
+
 La residenza del cane (via e città) si dichiara esplicitamente e può essere modificata solo dal registrante o da chi conosce il PIN consegnato alla registrazione (blocco di 15 minuti dopo 5 tentativi errati). Foto e nome sono pubblicati solo con il consenso dell'utente; nome, cognome ed email del proprietario non sono mai pubblici.
 
 
