@@ -1,5 +1,5 @@
-const CACHE_NAME = 'dogapp-shell-v26';
-const SHELL = ['./', './index.html', './bio.html', './legge.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE_NAME = 'dogapp-shell-v27';
+const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './icons/dogapp-qr.png', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
         event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put('./index.html', response.clone())));
       }
       return response;
-    }).catch(() => caches.match('./index.html')));
+    }).catch(() => caches.match(event.request).then(response => response || caches.match('./index.html'))));
   } else {
     event.respondWith(caches.match(event.request).then(response => response || fetch(event.request)));
   }

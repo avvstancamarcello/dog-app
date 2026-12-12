@@ -12,8 +12,10 @@
 🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
 
 ### Layout responsive
-Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su tre colonne, mentre su desktop gli otto pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Il pulsante Libro apre la pagina integrativa «Il cane di Gesù» e richiede una connessione. Con «Condividi DogApp» si può condividere l'app tramite il dispositivo oppure copiarne il link. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
+Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su tre colonne, mentre su desktop i nove pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Il pulsante Libro apre la pagina integrativa «Il cane di Gesù» e richiede una connessione. Con «Condividi DogApp» si può condividere l'app tramite il dispositivo oppure copiarne il link. «Volantino con QR» apre la presentazione stampabile, disponibile anche da scaricare in PDF. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
 Anche i contenuti e i moduli si adattano alla larghezza disponibile, mantenendo la dimensione del testo impostata.
+
+Il volantino è in `volantino.html`; il PDF `volantino-dogapp.pdf` va rigenerato quando cambia il contenuto, stampando la pagina in formato A4 senza intestazioni e piè di pagina. Il QR locale `icons/dogapp-qr.png` punta a `https://dogapp.it/` e va aggiornato se cambia l'indirizzo pubblico.
 
 ### Installazione e uso offline
 DogApp può essere aggiunta alla schermata iniziale dal menu del browser su un dispositivo compatibile. Dopo la prima visita online, la pagina e le note salvate nel browser sono disponibili anche offline. La mappa e i suoi dati esterni richiedono una connessione; font e altri contenuti esterni potrebbero non essere disponibili offline. L'installazione e il funzionamento offline richiedono HTTPS o localhost.
