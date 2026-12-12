@@ -118,6 +118,7 @@
       min-width: 0;
       min-height: 44px;
       padding: 4px 2px;
+      text-decoration: none;
       transition: all 0.2s ease;
     }
     .nav-label {
@@ -135,7 +136,7 @@
     .nav-btn .icon { font-size: clamp(32px, 4vw, 64px); line-height: 1; }
     .nav-btn.active { color: #fde68a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     @media (min-width: 768px) {
-      .nav-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .nav-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); }
       .nav-btn .icon { font-size: clamp(44px, 5vw, 72px); }
     }
     @media (max-height: 480px) {
@@ -620,6 +621,10 @@
         <span class="icon">⚖️</span>
         <span class="nav-label"><span>Angolo della</span><span>Legge</span></span>
       </button>
+      <a class="nav-btn" href="https://avvstancamarcello.github.io/ilcanedigesu/" target="_blank" rel="noopener noreferrer" aria-label="Apri il Web Book Il cane di Gesù in una nuova scheda">
+        <span class="icon">📖</span>
+        <span class="nav-label"><span>Il Web Book</span><span>Il cane di Gesù</span></span>
+      </a>
       <div class="nav-brand" aria-hidden="true">Dog-App</div>
     </div>
   </header>

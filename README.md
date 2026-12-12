@@ -12,7 +12,7 @@
 🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
 
 ### Layout responsive
-Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su due righe da tre pulsanti, mentre su desktop i sei pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
+Il banner iniziale adatta i testi alla larghezza disponibile: sotto i 768px la navigazione usa tre colonne (con sette voci, l'ultima riga contiene un solo pulsante); da 768px i sette pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
 Anche i contenuti e i moduli si adattano alla larghezza disponibile, mantenendo la dimensione del testo impostata.
 
 ### Installazione e uso offline
