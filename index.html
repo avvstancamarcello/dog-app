@@ -136,7 +136,7 @@
     .nav-btn .icon { font-size: clamp(32px, 4vw, 64px); line-height: 1; }
     .nav-btn.active { color: #fde68a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     @media (min-width: 768px) {
-      .nav-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .nav-bar { grid-template-columns: repeat(8, minmax(0, 1fr)); }
       .nav-btn .icon { font-size: clamp(44px, 5vw, 72px); }
     }
     @media (max-height: 480px) {
@@ -625,6 +625,10 @@
         <span class="icon">📖</span>
         <span class="nav-label"><span>Libro</span></span>
       </a>
+      <button class="nav-btn" type="button" onclick="shareApp()">
+        <span class="icon">📤</span>
+        <span class="nav-label"><span>Condividi</span><span>DogApp</span></span>
+      </button>
       <div class="nav-brand" aria-hidden="true">Dog-App</div>
     </div>
   </header>
@@ -1445,6 +1449,33 @@
           btn.style.color = "var(--danger)";
         }).catch(err => alert("Accesso microfono negato."));
       }
+    }
+
+    async function shareApp() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'DogApp — Il Patto di Fratellanza',
+            text: 'Scopri DogApp e crea la mappa degli amici a quattro zampe del tuo comune!',
+            url: SHARE_URL
+          });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          console.error('Condivisione non riuscita:', error);
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(SHARE_URL);
+          alert('Link di DogApp copiato! Puoi incollarlo sui social o nei messaggi.');
+          return;
+        } catch (error) {
+          console.error('Copia del link non riuscita:', error);
+        }
+      }
+      prompt('Copia il link di DogApp e condividilo sui social o nei messaggi:', SHARE_URL);
     }
 
     function shareCard(id) {

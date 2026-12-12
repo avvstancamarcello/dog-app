@@ -12,7 +12,7 @@
 🌐 **Web App attiva su GitHub Pages:** [avvstancamarcello.github.io/dog-app](https://avvstancamarcello.github.io/dog-app/)
 
 ### Layout responsive
-Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su tre colonne, mentre su desktop i sette pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Il pulsante Libro apre la pagina integrativa «Il cane di Gesù» e richiede una connessione. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
+Il banner iniziale adatta i testi alla larghezza disponibile: su smartphone la navigazione si dispone su tre colonne, mentre su desktop gli otto pulsanti occupano una riga e i due messaggi introduttivi si affiancano quando c'è spazio. Il pulsante Libro apre la pagina integrativa «Il cane di Gesù» e richiede una connessione. Con «Condividi DogApp» si può condividere l'app tramite il dispositivo oppure copiarne il link. Su schermi bassi il banner scorre con la pagina per lasciare accessibile il contenuto.
 Anche i contenuti e i moduli si adattano alla larghezza disponibile, mantenendo la dimensione del testo impostata.
 
 ### Installazione e uso offline
