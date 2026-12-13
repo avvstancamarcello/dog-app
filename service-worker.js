@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dogapp-shell-v27';
+const CACHE_NAME = 'dogapp-shell-v28';
 const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './icons/dogapp-qr.png', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
