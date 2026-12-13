@@ -1,5 +1,5 @@
-const CACHE_NAME = 'dogapp-shell-v29';
-const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './icons/dogapp-qr.png', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE_NAME = 'dogapp-shell-v30';
+const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './icons/dogapp-qr.png', './icons/kalev-bottega.webp', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));

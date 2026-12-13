@@ -192,6 +192,23 @@
       color: var(--text);
       margin-bottom: 16px;
     }
+    .prologue-box a { color: var(--primary-dark); font-weight: 700; }
+    .book-promo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .book-promo:hover { background: var(--primary-light); }
+    .book-promo img { width: 80px; height: 80px; flex-shrink: 0; object-fit: cover; border-radius: 8px; }
+    .book-promo strong, .book-promo span { display: block; }
+    .book-promo strong { font-family: 'Cinzel', serif; font-size: 1.15rem; }
 
     /* Vignetta & Fumetto */
     .comic-wrapper {
@@ -627,7 +644,7 @@
         <span class="icon">⚖️</span>
         <span class="nav-label"><span>Angolo della</span><span>Legge</span></span>
       </button>
-      <a class="nav-btn" href="https://avvstancamarcello.github.io/ilcanedigesu/">
+      <a class="nav-btn" href="https://ilcanedigesu.it/">
         <span class="icon">📖</span>
         <span class="nav-label"><span>Libro</span></span>
       </a>
@@ -650,9 +667,13 @@
       <div class="prologue-box">
         <strong>La Profezia della Mamma al suo cucciolo:</strong><br>
         «Io ti ho chiamato Dodici, piccolo mio. Sei l'ultimo nato. Un giorno incontrerai la Persona della quale comprenderai la voce. Quel giorno nascerà un patto eterno: imparerete insieme (12) dodici comandamenti che rispettano la tua natura ed il ruolo che ciascuno di voi avrà, per sempre, nel territorio della famiglia.»
+        <a href="https://ilcanedigesu.it/">Leggi il libro</a>
       </div>
 
-      <a class="btn btn-outline" style="margin-bottom:12px; text-decoration:none; text-align:center;" href="legge.html">⚖️ Angolo della Legge: obblighi e normative</a>
+      <a class="book-promo" href="https://ilcanedigesu.it/">
+        <img src="icons/kalev-bottega.webp" alt="" width="80" height="80">
+        <span><strong>Kalev, il cane di Gesù</strong><span>Scopri la sua storia · Leggi il libro →</span></span>
+      </a>
 
       <div class="card" id="profile-card">
         <h3 class="card-title">🐶 Il Mio Compagno di Vita</h3>
