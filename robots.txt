@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://avvstancamarcello.github.io/dog-app/sitemap.xml
+Sitemap: https://dogapp.it/sitemap.xml
