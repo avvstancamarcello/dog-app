@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Il cane di Gesù — Kalev | Bacheca Scout «Mano batte zampa!»</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data & scene series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic */
+      --positive: #2b613f;
+      --warning: #8f5822;
+      --error-container: #fbe8e7;
+      --on-error-container: #8a1f1d;
+      --focus: #366948;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.35vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --figure-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded-sm: 0.375rem;
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-input: 1px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --focus-ring: 2px solid var(--focus);
+      --scrim-chip: rgb(42 48 43 / 0.82);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    .lead-copy {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Header & Rhythm Strip */
+    .masthead {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .trail-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .season-strip-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .rhythm-status {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .season-strip-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .season-cells {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .season-cell.is-active-beat {
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card.is-leaf-highlight .mono-label,
+    .card.is-leaf-highlight .stat-caption {
+      color: var(--on-primary-container);
+    }
+
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--figure-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-interactive {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-head {
+      margin-bottom: var(--space-md);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Forms & Inputs */
+    .scout-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-group-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    .form-group-block:first-of-type {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: 2.25rem;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input[type="text"]:focus-visible,
+    input[type="url"]:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    input[type="file"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .field-error-text {
+      font-size: 0.8125rem;
+      color: var(--error);
+      font-weight: 600;
+      margin: 0;
+      display: none;
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .field.has-error .field-error-text {
+      display: block;
+    }
+
+    /* Photo Upload & Scene Selector */
+    .photo-upload-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .file-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .file-picker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .file-picker-label:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .sr-only-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .photo-preview-stage {
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-preview-stage img,
+    .photo-preview-stage svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .preset-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .preset-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-chip.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-danger-inline {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    .status-banner.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-banner.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Blog Feed Section */
+    .feed-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .feed-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .feed-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-toolbar {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .post-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .post-wrapper {
+      container-type: inline-size;
+    }
+
+    .post-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .post-media {
+      background-color: var(--surface-container);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-media img,
+    .post-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption-chip {
+      position: absolute;
+      left: var(--space-sm);
+      bottom: var(--space-sm);
+      background-color: var(--scrim-chip);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .post-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .post-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .badge-leaf {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-loam {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .post-byline {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .post-story {
+      margin: var(--space-xs) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Dedicated Video Link Box */
+    .video-link-box {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .video-link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .video-url-text {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .post-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    .post-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .comments-drawer {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-sm);
+    }
+
+    .comments-drawer.is-open {
+      display: grid;
+    }
+
+    .comment-item {
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-soft);
+      font-size: 0.9rem;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .comment-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+      gap: var(--space-xs);
+      align-items: end;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+    }
+
+    .empty-state p {
+      max-width: 52ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Companion Anthem & Filming Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .lyric-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    .bans-list,
+    .tips-list {
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .bans-list li,
+    .tips-list li {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: var(--border-soft);
+      font-size: 0.9375rem;
+    }
+
+    .bans-list li:last-child,
+    .tips-list li:last-child {
+      border-bottom: none;
+    }
+
+    .step-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+      background-color: var(--tertiary-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded-sm);
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @container (min-width: 560px) {
+      .post-card-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .form-row-2,
+      .filter-toolbar,
+      .comment-form,
+      .preset-chips {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead & Bans Rhythm Bar -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <p class="kicker">Progetto «Il cane di Gesù — Kalev» • Passo dopo Zampa</p>
+          <h1>Bacheca Scout «Mano batte zampa!»</h1>
+          <p class="lead-copy">
+            Spazio comunitario per Branchi di Lupetti e Coccinelle, Reparti, Clan e Oratori: registra il tuo gruppo,
+            condividi il collegamento al video girato in marcia e pubblica una foto di anteprima del sentiero.
+          </p>
+        </div>
+        <div class="trail-emblem" aria-label="Segno grafico Passo dopo Zampa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="4" r="2"/>
+            <circle cx="18" cy="8" r="2"/>
+            <circle cx="20" cy="16" r="2"/>
+            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+          </svg>
+          <span>PASSO DOPO ZAMPA • 4/4</span>
+        </div>
+      </div>
+
+      <!-- Canopy Phenology / Bans 4-Beat Strip -->
+      <div class="season-strip" aria-label="Partitura ritmica del bans Mano batte zampa">
+        <div class="season-strip-left">
+          <span class="mono-label">BANS DI MARCIA • 104 BPM • BOTTA E RISPOSTA</span>
+          <span class="rhythm-status" id="rhythm-cue-text">[1] Battito mano destra su palmo compagno</span>
+        </div>
+        <div class="season-strip-right">
+          <div class="season-cells" role="group" aria-label="Quattro movimenti del bans">
+            <button type="button" class="season-cell is-prep" data-beat="1" onclick="selectBeat(1)" title="Battito 1">1</button>
+            <button type="button" class="season-cell is-prep" data-beat="2" onclick="selectBeat(2)" title="Battito 2">2</button>
+            <button type="button" class="season-cell is-peak" data-beat="3" onclick="selectBeat(3)" title="Battito 3">3</button>
+            <button type="button" class="season-cell is-peak" data-beat="4" onclick="selectBeat(4)" title="Battito 4">4</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-metronome" onclick="toggleMetronome()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span id="metronome-label">Avvia ritmo 104 BPM</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Community Summary Strip -->
+    <section class="summary-grid" aria-label="Riepilogo della bacheca scout">
+      <article class="card is-leaf-highlight">
+        <span class="mono-label">Gruppi Scout Iscritti</span>
+        <p class="stat-figure" id="stat-groups">0</p>
+        <p class="stat-caption">Branche, squadriglie e oratori</p>
+      </article>
+      <article class="card">
+        <span class="mono-label">Video di Marcia</span>
+        <p class="stat-figure" id="stat-videos">0</p>
+        <p class="stat-caption">Collegamenti pubblicati</p>
+      </article>
+      <article class="card">
+        <span class="mono-label">Batti-Zampa</span>
+        <p class="stat-figure" id="stat-applause">0</p>
+        <p class="stat-caption">Segni di incoraggiamento</p>
+      </article>
+      <article class="card">
+        <span class="mono-label">Con Cane in Testa</span>
+        <p class="stat-figure" id="stat-dogs">0</p>
+        <p class="stat-caption">Al verso «Batti quattro»</p>
+      </article>
+    </section>
+
+    <!-- Main Two-Column Workspace: Registration Form + Blog Feed -->
+    <main class="workspace-grid">
+      <!-- Left: Scout Group Registration & Video Submission Form -->
+      <section class="panel-interactive" aria-labelledby="form-heading">
+        <div class="section-head">
+          <p class="kicker">Iscrizione &amp; Pubblicazione</p>
+          <h2 id="form-heading">Registra il Gruppo e pubblica il Video</h2>
+          <p class="section-sub">
+            Compila la scheda del tuo gruppo per apparire subito nella bacheca dei contributi con il link al video e la foto di anteprima.
+          </p>
+        </div>
+
+        <form class="scout-form" id="scout-registration-form" onsubmit="handlePublishSubmit(event)" novalidate>
+          <!-- Group Identity -->
+          <div class="form-group-block">
+            <div class="field" id="wrap-group">
+              <label for="field-group">Nome del Gruppo Scout, Branco o Reparto *</label>
+              <input type="text" id="field-group" placeholder="Es. Firenze 4 — Branco Waingunga" maxlength="80" required>
+              <p class="field-error-text" id="err-group">Inserisci il nome del gruppo scout o dell’oratorio.</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field" id="wrap-branch">
+                <label for="field-branch">Branca / Sezione *</label>
+                <select id="field-branch" required>
+                  <option value="Branco Lupetti / Coccinelle">Branco Lupetti / Coccinelle</option>
+                  <option value="Reparto Esploratori / Guide">Reparto Esploratori / Guide</option>
+                  <option value="Clan / Fuoco R/S">Clan / Fuoco R/S</option>
+                  <option value="Oratorio &amp; Famiglie">Oratorio &amp; Famiglie</option>
+                </select>
+              </div>
+              <div class="field" id="wrap-city">
+                <label for="field-city">Città o Parrocchia *</label>
+                <input type="text" id="field-city" placeholder="Es. Firenze (Preziosissimo Sangue)" maxlength="70" required>
+                <p class="field-error-text" id="err-city">Indica la città o la parrocchia.</p>
+              </div>
+            </div>
+
+            <div class="field" id="wrap-leader">
+              <label for="field-leader">Capo Guida o Referente *</label>
+              <input type="text" id="field-leader" placeholder="Es. Akela / Capo Squadriglia Lupi" maxlength="60" required>
+              <p class="field-error-text" id="err-leader">Indica il nome o ruolo del referente.</p>
+            </div>
+          </div>
+
+          <!-- Video Link & Title -->
+          <div class="form-group-block">
+            <div class="field" id="wrap-title">
+              <label for="field-title">Titolo dell’uscita o sentiero di marcia *</label>
+              <input type="text" id="field-title" placeholder="Es. Marcia sul sentiero di Vallombrosa" maxlength="90" required>
+              <p class="field-error-text" id="err-title">Inserisci un titolo per il contributo.</p>
+            </div>
+
+            <div class="field" id="wrap-video-url">
+              <label for="field-video-url">Link al video realizzato in marcia *</label>
+              <input type="url" id="field-video-url" placeholder="Incolla l’indirizzo completo del video (YouTube, Vimeo, Drive…)" required>
+              <p class="field-hint">Il collegamento deve iniziare con un protocollo web valido (es. http o https).</p>
+              <p class="field-error-text" id="err-video-url">Inserisci un link web valido al video realizzato dal gruppo.</p>
+            </div>
+
+            <div class="field" id="wrap-mode">
+              <label for="field-mode">Modalità della marcia «Mano batte zampa!»</label>
+              <select id="field-mode">
+                <option value="Ritmo normale (104 BPM)">Marcia a ritmo normale (104 BPM)</option>
+                <option value="Sfida scioglilingua veloce">Sfida veloce «scioglilingua»</option>
+                <option value="Con cane in testa («Batti quattro»)">Con cane al guinzaglio («Batti quattro»)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Preview Photo Upload & Trail Postcard -->
+          <div class="form-group-block">
+            <div class="field">
+              <label for="field-photo-file">Foto di anteprima della marcia</label>
+              <div class="photo-upload-box">
+                <div class="file-input-row">
+                  <label class="file-picker-label" for="field-photo-file">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2"/>
+                      <circle cx="8.5" cy="10.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 19"/>
+                    </svg>
+                    <span>Scegli foto dal dispositivo</span>
+                  </label>
+                  <input type="file" id="field-photo-file" class="sr-only-input" accept="image/*" onchange="handlePhotoFileChange(event)">
+                  <button type="button" class="btn btn-ghost" id="btn-clear-photo" onclick="clearSelectedPhoto()" style="display: none;">Rimuovi foto</button>
+                </div>
+
+                <div class="photo-preview-stage" id="photo-preview-stage"></div>
+
+                <div class="photo-meta-bar">
+                  <span id="photo-meta-label">Nessun file caricato: cartolina illustrata attiva</span>
+                </div>
+
+                <p class="field-hint">Scegli una cartolina del sentiero come cornice abbinata (resta salvata anche al riavvio):</p>
+                <div class="preset-chips" role="group" aria-label="Cartolina illustrata di anteprima">
+                  <button type="button" class="preset-chip is-selected" data-preset="bosco" onclick="selectScenePreset('bosco')">Sentiero nel bosco</button>
+                  <button type="button" class="preset-chip" data-preset="ghiaia" onclick="selectScenePreset('ghiaia')">Orme sulla ghiaia</button>
+                  <button type="button" class="preset-chip" data-preset="falo" onclick="selectScenePreset('falo')">Cerchio al tramonto</button>
+                  <button type="button" class="preset-chip" data-preset="sagrato" onclick="selectScenePreset('sagrato')">Sagrato d’oratorio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story / Diary Note -->
+          <div class="form-group-block">
+            <div class="field" id="wrap-story">
+              <label for="field-story">Diario della marcia e saluto agli altri gruppi *</label>
+              <textarea id="field-story" placeholder="Racconta com’è andata la marcia, chi ha guidato i movimenti del bans o un piccolo gesto di pace vissuto lungo il cammino…" maxlength="420" oninput="updateStoryCounter()" required></textarea>
+              <div class="photo-meta-bar">
+                <span class="field-error-text" id="err-story">Scrivi un breve racconto di almeno 15 caratteri.</span>
+                <span class="mono-label" id="story-counter">0 / 420</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-banner" id="form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-publish">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 2 11 13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span>Pubblica nella Bacheca</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetFormFields()">Pulisci campi</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Blog / Noticeboard Feed -->
+      <section class="feed-column" aria-labelledby="feed-heading">
+        <div class="feed-header">
+          <div>
+            <p class="kicker">Blog dei Contributi</p>
+            <h2 id="feed-heading">Bacheca delle Marce Scout</h2>
+          </div>
+          <div class="feed-header-actions">
+            <button type="button" class="btn btn-secondary" onclick="loadSampleContribution()">Carica esempio (Firenze)</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-csv" onclick="exportBoardCsv()">Esporta CSV</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-board" onclick="handleClearAllPosts(this)" style="display: none;">Svuota bacheca</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-toolbar">
+          <div class="field">
+            <label for="filter-search">Cerca gruppo, città o sentiero</label>
+            <input type="text" id="filter-search" placeholder="Filtra per parola chiave…" oninput="renderFeed()">
+          </div>
+          <div class="field">
+            <label for="filter-branch">Filtra per Branca</label>
+            <select id="filter-branch" onchange="renderFeed()">
+              <option value="all">Tutte le branche</option>
+              <option value="Branco Lupetti / Coccinelle">Lupetti / Coccinelle</option>
+              <option value="Reparto Esploratori / Guide">Reparto Esploratori / Guide</option>
+              <option value="Clan / Fuoco R/S">Clan / Fuoco R/S</option>
+              <option value="Oratorio &amp; Famiglie">Oratorio &amp; Famiglie</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-sort">Ordina contributi</label>
+            <select id="filter-sort" onchange="renderFeed()">
+              <option value="newest">Più recenti</option>
+              <option value="applause">Più applauditi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="status-banner" id="board-feedback" role="status" aria-live="polite"></div>
+
+        <!-- Feed Container -->
+        <div id="feed-container" class="post-list"></div>
+      </section>
+    </main>
+
+    <!-- Companion Guide: Lyrics, 4 Bans Movements & Filming Tips -->
+    <section class="guide-grid" aria-label="Guida operativa per l’inno Mano batte zampa">
+      <article class="card">
+        <p class="kicker">Appendice IV • L’Inno degli Amici di Kalev</p>
+        <h3>Testo e movimenti «Bans» di «Mano batte zampa!»</h3>
+        <div class="lyric-box">
+          «Mano batte zampa! Che allegria!<br>
+          Il cane di Gesù ci fa compagnia!<br>
+          Lui non ha paura, lui sa perdonare,<br>
+          passo dopo passo ci insegna ad amare!»
+        </div>
+        <ul class="bans-list">
+          <li><span class="step-code">[1]</span><span>Battito della mano destra sul palmo del compagno</span></li>
+          <li><span class="step-code">[2]</span><span>Batti cinque alto a due mani al cielo</span></li>
+          <li><span class="step-code">[3]</span><span>Braccia incrociate sul cuore in segno di pace</span></li>
+          <li><span class="step-code">[4]</span><span>Passo di marcia in avanti con battito di piedi</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Regia sul Sentiero • Consigli per le Riprese</p>
+        <h3>Come registrare il video del vostro Gruppo</h3>
+        <ul class="tips-list">
+          <li><span class="step-code">MICROFONO</span><span>Chi riprende cammina all’indietro davanti alla fila a 2–3 metri, tenendo il telefono orizzontale all’altezza del petto.</span></li>
+          <li><span class="step-code">SENTIERO</span><span>Preferite un sentiero sterrato nel bosco o una strada di campagna: il suono dei passi sulla ghiaia rende autentica la marcia.</span></li>
+          <li><span class="step-code">BATTI 4</span><span>Se c’è un cane nel gruppo, cammina in testa al guinzaglio con il caposquadriglia; al verso «Batti quattro» ci si china a prendergli la zampa.</span></li>
+          <li><span class="step-code">SOLIDALE</span><span>Parrocchie, Oratori e Gruppi possono aderire alla rete solidale del Tomo II (+1,00 € per opere giovanili locali).</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>Progetto editoriale e educativo «Il cane di Gesù — Kalev, l’apostolo silenzioso» • Soggetto e testi di Marcello Stanca (Firenze).</span>
+      <span class="mono-label">Ispirato a Whisky • Comunità del Preziosissimo Sangue</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      var MAX_PERSISTED_POSTS = 60;
+      var appState = {
+        posts: [],
+        likedIds: [],
+        selectedPreset: 'bosco'
+      };
+
+      /* In-memory map for user-uploaded photo files (blob: URLs only during active session) */
+      var sessionPhotoUrls = new Map();
+      var pendingUploadFile = null;
+      var pendingUploadBlobUrl = '';
+
+      /* Metronome / Bans state */
+      var metronomeTimer = null;
+      var currentBeat = 1;
+      var audioCtx = null;
+
+      var BEAT_CUES = {
+        1: `[1] Battito mano destra su palmo compagno`,
+        2: `[2] Batti cinque alto a due mani`,
+        3: `[3] Braccia incrociate sul cuore`,
+        4: `[4] Passo di marcia in avanti con battito di piedi`
+      };
+
+      var SCENE_META = {
+        bosco: {
+          title: `Sentiero nel bosco`,
+          skyTop: `var(--primary-container)`,
+          skyBottom: `var(--surface-container-low)`,
+          hillBack: `var(--secondary)`,
+          hillFront: `var(--primary)`,
+          accent: `var(--tertiary)`
+        },
+        ghiaia: {
+          title: `Orme sulla ghiaia`,
+          skyTop: `var(--tertiary-container)`,
+          skyBottom: `var(--background)`,
+          hillBack: `var(--tertiary)`,
+          hillFront: `var(--on-tertiary-container)`,
+          accent: `var(--primary)`
+        },
+        falo: {
+          title: `Cerchio al tramonto`,
+          skyTop: `var(--tertiary-container)`,
+          skyBottom: `var(--surface-container)`,
+          hillBack: `var(--data-3)`,
+          hillFront: `var(--on-surface)`,
+          accent: `var(--primary-container)`
+        },
+        sagrato: {
+          title: `Sagrato d’oratorio`,
+          skyTop: `var(--surface-container)`,
+          skyBottom: `var(--background)`,
+          hillBack: `var(--data-4)`,
+          hillFront: `var(--primary)`,
+          accent: `var(--tertiary)`
+        }
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildSceneSvg(presetKey, labelText) {
+        var meta = SCENE_META[presetKey] || SCENE_META.bosco;
+        var safeLabel = escapeHtml(labelText || meta.title);
+        return (
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${safeLabel}">` +
+            `<defs>` +
+              `<linearGradient id="sky-${presetKey}" x1="0" y1="0" x2="0" y2="1">` +
+                `<stop offset="0%" stop-color="${meta.skyTop}"/>` +
+                `<stop offset="100%" stop-color="${meta.skyBottom}"/>` +
+              `</linearGradient>` +
+            `</defs>` +
+            `<rect width="640" height="360" fill="url(#sky-${presetKey})"/>` +
+            `<circle cx="510" cy="86" r="36" fill="${meta.accent}" opacity="0.28"/>` +
+            `<path d="M0 245 Q160 175 340 230 T640 205 L640 360 L0 360 Z" fill="${meta.hillBack}" opacity="0.45"/>` +
+            `<path d="M0 280 Q190 230 390 275 T640 250 L640 360 L0 360 Z" fill="${meta.hillFront}"/>` +
+            `<path d="M180 360 Q285 312 370 286 T510 264" fill="none" stroke="var(--background)" stroke-width="18" stroke-linecap="round" opacity="0.65"/>` +
+            `<g fill="var(--on-surface)" opacity="0.72">` +
+              `<circle cx="265" cy="316" r="5"/>` +
+              `<circle cx="255" cy="307" r="2.2"/><circle cx="263" cy="304" r="2.2"/><circle cx="271" cy="306" r="2.2"/>` +
+              `<circle cx="318" cy="296" r="5"/>` +
+              `<circle cx="308" cy="287" r="2.2"/><circle cx="316" cy="284" r="2.2"/><circle cx="324" cy="286" r="2.2"/>` +
+              `<ellipse cx="366" cy="279" rx="7" ry="4"/>` +
+            `</g>` +
+            `<rect x="24" y="24" width="218" height="30" rx="8" fill="var(--on-surface)" opacity="0.78"/>` +
+            `<text x="38" y="44" fill="var(--background)" font-family="monospace" font-size="13" font-weight="600">${safeLabel.slice(0, 26)}</text>` +
+          `</svg>`
+        );
+      }
+
+      function detectPlatformName(urlStr) {
+        try {
+          var parsed = new URL(urlStr);
+          var host = parsed.hostname.toLowerCase();
+          if (host.indexOf('youtu') !== -1) return `Video YouTube`;
+          if (host.indexOf('vimeo') !== -1) return `Video Vimeo`;
+          if (host.indexOf('drive.google') !== -1) return `Video Google Drive`;
+          if (host.indexOf('instagram') !== -1) return `Reel Instagram`;
+          if (host.indexOf('example.com') !== -1) return `Video dimostrativo`;
+          return `Video (${host.replace(/^www\./, '')})`;
+        } catch (err) {
+          return `Collegamento video`;
+        }
+      }
+
+      function isValidWebUrl(raw) {
+        try {
+          var parsed = new URL(raw);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function formatItalianDate(isoStr) {
+        try {
+          var d = new Date(isoStr);
+          return d.toLocaleDateString('it-IT', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        } catch (err) {
+          return `Oggi`;
+        }
+      }
+
+      function showBanner(id, message, type) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = message;
+        el.className = 'status-banner is-visible ' + (type === 'error' ? 'is-error' : 'is-success');
+      }
+
+      function hideBanner(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.className = 'status-banner';
+        el.textContent = '';
+      }
+
+      async function persistState() {
+        var payload = {
+          posts: appState.posts.slice(0, MAX_PERSISTED_POSTS),
+          likedIds: appState.likedIds,
+          selectedPreset: appState.selectedPreset
+        };
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(payload);
+          } catch (err) {
+            showBanner('board-feedback', `Impossibile salvare lo stato nella sessione corrente.`, 'error');
+          }
+        }
+      }
+
+      function renderPreviewStage() {
+        var stage = document.getElementById('photo-preview-stage');
+        var label = document.getElementById('photo-meta-label');
+        var clearBtn = document.getElementById('btn-clear-photo');
+        if (!stage || !label || !clearBtn) return;
+
+        if (pendingUploadBlobUrl && pendingUploadFile) {
+          stage.innerHTML = '';
+          var img = document.createElement('img');
+          img.src = pendingUploadBlobUrl;
+          img.alt = `Anteprima fotografica selezionata: ` + pendingUploadFile.name;
+          stage.appendChild(img);
+          var kb = Math.max(1, Math.round(pendingUploadFile.size / 1024));
+          label.textContent = `Foto caricata: ${pendingUploadFile.name} (${kb} KB)`;
+          clearBtn.style.display = 'inline-flex';
+        } else {
+          var meta = SCENE_META[appState.selectedPreset] || SCENE_META.bosco;
+          stage.innerHTML = buildSceneSvg(appState.selectedPreset, meta.title.toUpperCase());
+          label.textContent = `Cartolina attiva: ${meta.title}`;
+          clearBtn.style.display = 'none';
+        }
+      }
+
+      function updateStats() {
+        var statGroups = document.getElementById('stat-groups');
+        var statVideos = document.getElementById('stat-videos');
+        var statApplause = document.getElementById('stat-applause');
+        var statDogs = document.getElementById('stat-dogs');
+        var clearBoardBtn = document.getElementById('btn-clear-board');
+
+        var total = appState.posts.length;
+        var applauseSum = 0;
+        var dogsCount = 0;
+        for (var i = 0; i < total; i++) {
+          applauseSum += Number(appState.posts[i].applause || 0);
+          if ((appState.posts[i].mode || '').indexOf('cane') !== -1) {
+            dogsCount += 1;
+          }
+        }
+
+        if (statGroups) statGroups.textContent = String(total);
+        if (statVideos) statVideos.textContent = String(total);
+        if (statApplause) statApplause.textContent = String(applauseSum);
+        if (statDogs) statDogs.textContent = String(dogsCount);
+        if (clearBoardBtn) clearBoardBtn.style.display = total > 0 ? 'inline-flex' : 'none';
+      }
+
+      function renderFeed() {
+        var container = document.getElementById('feed-container');
+        if (!container) return;
+
+        updateStats();
+
+        var searchEl = document.getElementById('filter-search');
+        var branchEl = document.getElementById('filter-branch');
+        var sortEl = document.getElementById('filter-sort');
+
+        var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+        var branchFilter = branchEl ? branchEl.value : 'all';
+        var sortMode = sortEl ? sortEl.value : 'newest';
+
+        if (appState.posts.length === 0) {
+          container.innerHTML =
+            `<div class="empty-state">` +
+              `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">` +
+                `<circle cx="11" cy="4" r="2"/>` +
+                `<circle cx="18" cy="8" r="2"/>` +
+                `<circle cx="20" cy="16" r="2"/>` +
+                `<path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>` +
+              `</svg>` +
+              `<h3>La bacheca è pronta per il primo passo</h3>` +
+              `<p>Non ci sono ancora contributi registrati. Compila il modulo qui accanto per iscrivere il tuo Gruppo Scout e pubblicare il link al video di «Mano batte zampa!» con la sua foto di anteprima.</p>` +
+              `<button type="button" class="btn btn-primary" onclick="loadSampleContribution()">Carica scheda d’esempio (Firenze)</button>` +
+            `</div>`;
+          return;
+        }
+
+        var filtered = appState.posts.filter(function (post) {
+          if (branchFilter !== 'all' && post.branch !== branchFilter) return false;
+          if (!query) return true;
+          var haystack = (post.group + ' ' + post.city + ' ' + post.title + ' ' + post.story + ' ' + post.leader).toLowerCase();
+          return haystack.indexOf(query) !== -1;
+        });
+
+        filtered.sort(function (a, b) {
+          if (sortMode === 'applause') {
+            return (b.applause || 0) - (a.applause || 0);
+          }
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML =
+            `<div class="empty-state">` +
+              `<h3>Nessun contributo corrisponde ai filtri</h3>` +
+              `<p>Prova a cambiare la parola chiave cercata o seleziona «Tutte le branche».</p>` +
+              `<button type="button" class="btn btn-secondary" onclick="clearFilters()">Ripristina filtri</button>` +
+            `</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        for (var i = 0; i < filtered.length; i++) {
+          var post = filtered[i];
+          var wrapper = document.createElement('div');
+          wrapper.className = 'post-wrapper';
+
+          var card = document.createElement('article');
+          card.className = 'post-card';
+
+          /* Media Preview */
+          var mediaDiv = document.createElement('div');
+          mediaDiv.className = 'post-media';
+          var blobUrl = sessionPhotoUrls.get(post.id);
+          if (blobUrl) {
+            var imgEl = document.createElement('img');
+            imgEl.src = blobUrl;
+            imgEl.alt = `Foto di anteprima di ${post.group}`;
+            mediaDiv.appendChild(imgEl);
+          } else {
+            var sceneKey = (post.photoMeta && post.photoMeta.scenePreset) || 'bosco';
+            var sceneLabel = post.city ? post.city : (SCENE_META[sceneKey] ? SCENE_META[sceneKey].title : `Marcia Scout`);
+            mediaDiv.innerHTML = buildSceneSvg(sceneKey, sceneLabel);
+          }
+
+          if (post.photoMeta && post.photoMeta.fileName) {
+            var chip = document.createElement('span');
+            chip.className = 'media-caption-chip';
+            chip.textContent = blobUrl
+              ? `Foto allegata: ${post.photoMeta.fileName}`
+              : `Foto sessione precedente: ${post.photoMeta.fileName}`;
+            mediaDiv.appendChild(chip);
+          }
+
+          card.appendChild(mediaDiv);
+
+          /* Body */
+          var bodyDiv = document.createElement('div');
+          bodyDiv.className = 'post-body';
+
+          var isLiked = appState.likedIds.indexOf(post.id) !== -1;
+          var commentsArr = Array.isArray(post.comments) ? post.comments : [];
+          var platformLabel = detectPlatformName(post.videoUrl);
+
+          var commentsHtml = '';
+          for (var c = 0; c < commentsArr.length; c++) {
+            commentsHtml +=
+              `<div class="comment-item">` +
+                `<strong>${escapeHtml(commentsArr[c].author)}</strong>: ${escapeHtml(commentsArr[c].text)}` +
+              `</div>`;
+          }
+          if (commentsArr.length === 0) {
+            commentsHtml = `<p class="field-hint">Nessun saluto ancora: lascia per primo un incoraggiamento al gruppo.</p>`;
+          }
+
+          bodyDiv.innerHTML =
+            `<div class="post-badges">` +
+              `<div class="badge-group">` +
+                `<span class="badge badge-ochre">${escapeHtml(post.branch)}</span>` +
+                `<span class="badge badge-leaf">${escapeHtml(post.mode)}</span>` +
+              `</div>` +
+              `<span class="mono-label">${escapeHtml(post.city)} • ${escapeHtml(formatItalianDate(post.createdAt))}</span>` +
+            `</div>` +
+            `<div>` +
+              `<h3>${escapeHtml(post.title)}</h3>` +
+              `<p class="post-byline"><strong>${escapeHtml(post.group)}</strong> • Referente: ${escapeHtml(post.leader)}</p>` +
+            `</div>` +
+            `<p class="post-story">${escapeHtml(post.story)}</p>` +
+            `<div class="video-link-box">` +
+              `<div class="video-link-meta">` +
+                `<span class="mono-label">${escapeHtml(platformLabel)}</span>` +
+                `<span class="video-url-text">${escapeHtml(post.videoUrl)}</span>` +
+              `</div>` +
+              `<button type="button" class="btn btn-secondary" onclick="copyVideoLink('${escapeHtml(post.id)}', this)">` +
+                `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">` +
+                  `<rect x="9" y="9" width="13" height="13" rx="2"/>` +
+                  `<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>` +
+                `</svg>` +
+                `<span>Copia link video</span>` +
+              `</button>` +
+            `</div>` +
+            `<div class="post-footer">` +
+              `<div class="post-actions-left">` +
+                `<button type="button" class="btn ${isLiked ? 'btn-primary' : 'btn-secondary'}" onclick="toggleApplause('${escapeHtml(post.id)}')">` +
+                  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">` +
+                    `<circle cx="11" cy="4" r="2"/>` +
+                    `<circle cx="18" cy="8" r="2"/>` +
+                    `<path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>` +
+                  `</svg>` +
+                  `<span>Batti zampa (${Number(post.applause || 0)})</span>` +
+                `</button>` +
+                `<button type="button" class="btn btn-secondary" onclick="toggleCommentsDrawer('${escapeHtml(post.id)}')">` +
+                  `<span>Saluti (${commentsArr.length})</span>` +
+                `</button>` +
+              `</div>` +
+              `<button type="button" class="btn btn-ghost" onclick="deletePostWithConfirm('${escapeHtml(post.id)}', this)">Elimina</button>` +
+            `</div>` +
+            `<div class="comments-drawer" id="drawer-${escapeHtml(post.id)}">` +
+              `<div class="comments-list">${commentsHtml}</div>` +
+              `<form class="comment-form" onsubmit="submitComment(event, '${escapeHtml(post.id)}')">` +
+                `<div class="field">` +
+                  `<label for="cname-${escapeHtml(post.id)}">Gruppo / Nome</label>` +
+                  `<input type="text" id="cname-${escapeHtml(post.id)}" placeholder="Es. Branco Lucca 2" maxlength="50" required>` +
+                `</div>` +
+                `<div class="field">` +
+                  `<label for="ctext-${escapeHtml(post.id)}">Messaggio di saluto</label>` +
+                  `<input type="text" id="ctext-${escapeHtml(post.id)}" placeholder="Buona strada ragazzi!" maxlength="180" required>` +
+                `</div>` +
+                `<button type="submit" class="btn btn-primary">Invia</button>` +
+              `</form>` +
+            `</div>`;
+
+          card.appendChild(bodyDiv);
+          wrapper.appendChild(card);
+          container.appendChild(wrapper);
+        }
+      }
+
+      /* Global hoisted handlers exposed cleanly on window */
+      window.selectBeat = function (beat) {
+        currentBeat = beat;
+        var cells = document.querySelectorAll('.season-cell');
+        for (var i = 0; i < cells.length; i++) {
+          var cellBeat = Number(cells[i].getAttribute('data-beat'));
+          if (cellBeat === beat) {
+            cells[i].classList.add('is-active-beat');
+          } else {
+            cells[i].classList.remove('is-active-beat');
+          }
+        }
+        var cueEl = document.getElementById('rhythm-cue-text');
+        if (cueEl) cueEl.textContent = BEAT_CUES[beat] || BEAT_CUES[1];
+      };
+
+      function playClickTone(isAccent) {
+        try {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = isAccent ? 660 : 440;
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.09);
+        } catch (err) {
+          /* Ignore audio block in restricted browsers */
+        }
+      }
+
+      window.toggleMetronome = function () {
+        var labelEl = document.getElementById('metronome-label');
+        if (metronomeTimer) {
+          clearInterval(metronomeTimer);
+          metronomeTimer = null;
+          if (labelEl) labelEl.textContent = `Avvia ritmo 104 BPM`;
+          return;
+        }
+        currentBeat = 1;
+        window.selectBeat(currentBeat);
+        playClickTone(true);
+        if (labelEl) labelEl.textContent = `Ferma ritmo`;
+        /* 104 BPM = ~577 ms per beat */
+        metronomeTimer = setInterval(function () {
+          currentBeat = currentBeat >= 4 ? 1 : currentBeat + 1;
+          window.selectBeat(currentBeat);
+          playClickTone(currentBeat === 1 || currentBeat === 3);
+        }, 577);
+      };
+
+      window.selectScenePreset = function (presetKey) {
+        appState.selectedPreset = presetKey;
+        var chips = document.querySelectorAll('.preset-chip');
+        for (var i = 0; i < chips.length; i++) {
+          var key = chips[i].getAttribute('data-preset');
+          if (key === presetKey) {
+            chips[i].classList.add('is-selected');
+          } else {
+            chips[i].classList.remove('is-selected');
+          }
+        }
+        renderPreviewStage();
+        persistState();
+      };
+
+      window.handlePhotoFileChange = function (event) {
+        var input = event.target;
+        if (!input || !input.files || !input.files[0]) return;
+        var file = input.files[0];
+        if (pendingUploadBlobUrl) {
+          URL.revokeObjectURL(pendingUploadBlobUrl);
+        }
+        pendingUploadFile = file;
+        pendingUploadBlobUrl = URL.createObjectURL(file);
+        renderPreviewStage();
+      };
+
+      window.clearSelectedPhoto = function () {
+        var input = document.getElementById('field-photo-file');
+        if (input) input.value = '';
+        if (pendingUploadBlobUrl) {
+          URL.revokeObjectURL(pendingUploadBlobUrl);
+        }
+        pendingUploadFile = null;
+        pendingUploadBlobUrl = '';
+        renderPreviewStage();
+      };
+
+      window.updateStoryCounter = function () {
+        var storyEl = document.getElementById('field-story');
+        var counterEl = document.getElementById('story-counter');
+        if (!storyEl || !counterEl) return;
+        counterEl.textContent = `${storyEl.value.length} / 420`;
+      };
+
+      function clearFieldErrors() {
+        var wraps = document.querySelectorAll('.field.has-error');
+        for (var i = 0; i < wraps.length; i++) {
+          wraps[i].classList.remove('has-error');
+        }
+      }
+
+      function markError(wrapId) {
+        var el = document.getElementById(wrapId);
+        if (el) el.classList.add('has-error');
+      }
+
+      window.resetFormFields = function () {
+        var form = document.getElementById('scout-registration-form');
+        if (form) form.reset();
+        clearFieldErrors();
+        window.clearSelectedPhoto();
+        window.updateStoryCounter();
+        hideBanner('form-feedback');
+      };
+
+      window.handlePublishSubmit = async function (event) {
+        event.preventDefault();
+        clearFieldErrors();
+        hideBanner('form-feedback');
+
+        var groupEl = document.getElementById('field-group');
+        var branchEl = document.getElementById('field-branch');
+        var cityEl = document.getElementById('field-city');
+        var leaderEl = document.getElementById('field-leader');
+        var titleEl = document.getElementById('field-title');
+        var urlEl = document.getElementById('field-video-url');
+        var modeEl = document.getElementById('field-mode');
+        var storyEl = document.getElementById('field-story');
+
+        if (!groupEl || !branchEl || !cityEl || !leaderEl || !titleEl || !urlEl || !modeEl || !storyEl) return;
+
+        var groupVal = groupEl.value.trim();
+        var branchVal = branchEl.value;
+        var cityVal = cityEl.value.trim();
+        var leaderVal = leaderEl.value.trim();
+        var titleVal = titleEl.value.trim();
+        var urlVal = urlEl.value.trim();
+        var modeVal = modeEl.value;
+        var storyVal = storyEl.value.trim();
+
+        var hasError = false;
+        if (groupVal.length < 2) { markError('wrap-group'); hasError = true; }
+        if (cityVal.length < 2) { markError('wrap-city'); hasError = true; }
+        if (leaderVal.length < 2) { markError('wrap-leader'); hasError = true; }
+        if (titleVal.length < 3) { markError('wrap-title'); hasError = true; }
+        if (!isValidWebUrl(urlVal)) { markError('wrap-video-url'); hasError = true; }
+        if (storyVal.length < 15) { markError('wrap-story'); hasError = true; }
+
+        if (hasError) {
+          showBanner('form-feedback', `Controlla i campi evidenziati prima di pubblicare il contributo nella bacheca.`, 'error');
+          return;
+        }
+
+        var postId = 'scout_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        if (pendingUploadBlobUrl) {
+          sessionPhotoUrls.set(postId, pendingUploadBlobUrl);
+          pendingUploadBlobUrl = '';
+        }
+
+        var newPost = {
+          id: postId,
+          group: groupVal,
+          branch: branchVal,
+          city: cityVal,
+          leader: leaderVal,
+          title: titleVal,
+          videoUrl: urlVal,
+          mode: modeVal,
+          story: storyVal,
+          applause: 0,
+          createdAt: new Date().toISOString(),
+          photoMeta: {
+            scenePreset: appState.selectedPreset || 'bosco',
+            fileName: pendingUploadFile ? pendingUploadFile.name : ''
+          },
+          comments: []
+        };
+
+        appState.posts.unshift(newPost);
+        pendingUploadFile = null;
+        var fileInput = document.getElementById('field-photo-file');
+        if (fileInput) fileInput.value = '';
+        var form = document.getElementById('scout-registration-form');
+        if (form) form.reset();
+        window.updateStoryCounter();
+        renderPreviewStage();
+
+        await persistState();
+        renderFeed();
+        showBanner('form-feedback', `Contributo pubblicato! Il gruppo «${groupVal}» è ora visibile nella bacheca.`, 'success');
+      };
+
+      window.loadSampleContribution = async function () {
+        var existing = appState.posts.some(function (p) { return p.id === 'sample_firenze_kalev'; });
+        if (existing) {
+          showBanner('board-feedback', `La scheda d’esempio di Firenze è già presente nella bacheca.`, 'success');
+          return;
+        }
+        var samplePost = {
+          id: 'sample_firenze_kalev',
+          group: `Esempio Dimostrativo — Parrocchia Preziosissimo Sangue`,
+          branch: `Branco Lupetti / Coccinelle`,
+          city: `Firenze (Via Boccherini)`,
+          leader: `Capo Branco & Whisky`,
+          title: `Marcia inaugurale «Mano batte zampa!» sul sentiero`,
+          videoUrl: `https://www.example.com/mano-batte-zampa-firenze`,
+          mode: `Con cane in testa («Batti quattro»)`,
+          story: `Scheda dimostrativa basata sul progetto di Marcello Stanca: abbiamo registrato il bans a 104 BPM camminando sulla ghiaia, con il cane al guinzaglio in testa alla fila pronto al verso «Batti quattro».`,
+          applause: 4,
+          createdAt: new Date().toISOString(),
+          photoMeta: {
+            scenePreset: 'sagrato',
+            fileName: ''
+          },
+          comments: [
+            {
+              author: `Animatore d’Oratorio`,
+              text: `Ottimo ritmo sulla ghiaia! Buona strada a tutto il branco.`
+            }
+          ]
+        };
+        appState.posts.unshift(samplePost);
+        await persistState();
+        renderFeed();
+        showBanner('board-feedback', `Scheda dimostrativa caricata nella bacheca. Ora puoi testare i filtri, i saluti e la copia del link.`, 'success');
+      };
+
+      window.copyVideoLink = async function (postId, btn) {
+        var post = appState.posts.find(function (p) { return p.id === postId; });
+        if (!post) return;
+        var span = btn ? btn.querySelector('span') : null;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(post.videoUrl);
+          }
+          if (span) {
+            span.textContent = `Link copiato!`;
+            setTimeout(function () { span.textContent = `Copia link video`; }, 1800);
+          }
+        } catch (err) {
+          showBanner('board-feedback', `Copia manualmente il collegamento: ${post.videoUrl}`, 'success');
+        }
+      };
+
+      window.toggleApplause = async function (postId) {
+        var post = appState.posts.find(function (p) { return p.id === postId; });
+        if (!post) return;
+        var idx = appState.likedIds.indexOf(postId);
+        if (idx === -1) {
+          appState.likedIds.push(postId);
+          post.applause = Number(post.applause || 0) + 1;
+        } else {
+          appState.likedIds.splice(idx, 1);
+          post.applause = Math.max(0, Number(post.applause || 1) - 1);
+        }
+        await persistState();
+        renderFeed();
+      };
+
+      window.toggleCommentsDrawer = function (postId) {
+        var drawer = document.getElementById('drawer-' + postId);
+        if (!drawer) return;
+        drawer.classList.toggle('is-open');
+      };
+
+      window.submitComment = async function (event, postId) {
+        event.preventDefault();
+        var nameInput = document.getElementById('cname-' + postId);
+        var textInput = document.getElementById('ctext-' + postId);
+        if (!nameInput || !textInput) return;
+
+        var author = nameInput.value.trim();
+        var text = textInput.value.trim();
+        if (!author || !text) return;
+
+        var post = appState.posts.find(function (p) { return p.id === postId; });
+        if (!post) return;
+        if (!Array.isArray(post.comments)) post.comments = [];
+        post.comments.push({ author: author, text: text });
+
+        await persistState();
+        renderFeed();
+        var drawer = document.getElementById('drawer-' + postId);
+        if (drawer) drawer.classList.add('is-open');
+      };
+
+      window.deletePostWithConfirm = async function (postId, btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.className = 'btn btn-danger-inline';
+          btn.textContent = `Conferma eliminazione`;
+          setTimeout(function () {
+            if (btn.dataset.armed === 'true') {
+              btn.dataset.armed = 'false';
+              btn.className = 'btn btn-ghost';
+              btn.textContent = `Elimina`;
+            }
+          }, 3500);
+          return;
+        }
+        var blobUrl = sessionPhotoUrls.get(postId);
+        if (blobUrl) {
+          URL.revokeObjectURL(blobUrl);
+          sessionPhotoUrls.delete(postId);
+        }
+        appState.posts = appState.posts.filter(function (p) { return p.id !== postId; });
+        appState.likedIds = appState.likedIds.filter(function (id) { return id !== postId; });
+        await persistState();
+        renderFeed();
+        showBanner('board-feedback', `Contributo rimosso dalla bacheca.`, 'success');
+      };
+
+      window.handleClearAllPosts = async function (btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.className = 'btn btn-danger-inline';
+          btn.textContent = `Conferma svuota bacheca`;
+          setTimeout(function () {
+            if (btn.dataset.armed === 'true') {
+              btn.dataset.armed = 'false';
+              btn.className = 'btn btn-ghost';
+              btn.textContent = `Svuota bacheca`;
+            }
+          }, 3500);
+          return;
+        }
+        sessionPhotoUrls.forEach(function (url) { URL.revokeObjectURL(url); });
+        sessionPhotoUrls.clear();
+        appState.posts = [];
+        appState.likedIds = [];
+        btn.dataset.armed = 'false';
+        btn.className = 'btn btn-ghost';
+        btn.textContent = `Svuota bacheca`;
+        await persistState();
+        renderFeed();
+        showBanner('board-feedback', `Bacheca svuotata correttamente.`, 'success');
+      };
+
+      window.clearFilters = function () {
+        var searchEl = document.getElementById('filter-search');
+        var branchEl = document.getElementById('filter-branch');
+        var sortEl = document.getElementById('filter-sort');
+        if (searchEl) searchEl.value = '';
+        if (branchEl) branchEl.value = 'all';
+        if (sortEl) sortEl.value = 'newest';
+        renderFeed();
+      };
+
+      window.renderFeed = renderFeed;
+
+      window.exportBoardCsv = function () {
+        if (appState.posts.length === 0) {
+          showBanner('board-feedback', `Nessun contributo da esportare: registra almeno un gruppo scout prima di scaricare il CSV.`, 'error');
+          return;
+        }
+        var header = ['Gruppo', 'Branca', 'Citta', 'Referente', 'Titolo', 'Modalita', 'LinkVideo', 'Foto', 'BattiZampa', 'Data'];
+        var rows = [header.join(',')];
+        for (var i = 0; i < appState.posts.length; i++) {
+          var p = appState.posts[i];
+          var cols = [
+            p.group,
+            p.branch,
+            p.city,
+            p.leader,
+            p.title,
+            p.mode,
+            p.videoUrl,
+            (p.photoMeta && p.photoMeta.fileName) ? p.photoMeta.fileName : (p.photoMeta ? p.photoMeta.scenePreset : ''),
+            String(p.applause || 0),
+            p.createdAt
+          ].map(function (val) {
+            return '"' + String(val || '').replace(/"/g, '""') + '"';
+          });
+          rows.push(cols.join(','));
+        }
+        var csvString = rows.join('\n');
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvString,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: 'bacheca_scout_kalev.csv'
+          });
+          showBanner('board-feedback', `Elenco CSV dei contributi scaricato.`, 'success');
+        }
+      };
+
+      async function initApp() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            var saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              if (Array.isArray(saved.posts)) appState.posts = saved.posts;
+              if (Array.isArray(saved.likedIds)) appState.likedIds = saved.likedIds;
+              if (typeof saved.selectedPreset === 'string' && SCENE_META[saved.selectedPreset]) {
+                appState.selectedPreset = saved.selectedPreset;
+              }
+            }
+          } catch (err) {
+            /* Start clean on state load error */
+          }
+        }
+
+        window.selectScenePreset(appState.selectedPreset);
+        window.selectBeat(1);
+        window.updateStoryCounter();
+        renderFeed();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>
