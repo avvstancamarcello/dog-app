@@ -433,6 +433,30 @@
       font-size: 1.4rem;
       background: none; border: none; cursor: pointer; color: var(--text-muted);
     }
+    .march-dialog {
+      margin: auto;
+      width: min(760px, calc(100% - 24px));
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card-bg);
+      color: var(--text);
+      overflow-y: auto;
+    }
+    .march-dialog::backdrop { background: rgba(0,0,0,0.6); }
+    .march-dialog .card-title { padding-right: 36px; }
+    .march-dialog p { margin: 8px 0; }
+    .march-dialog iframe {
+      display: block;
+      width: 100%;
+      height: min(60vh, 650px);
+      height: min(60dvh, 650px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
     :focus-visible {
       outline: 3px solid #78350f;
       outline-offset: 3px;
@@ -620,9 +644,9 @@
       <p>Firma il Patto di Fratellanza con il tuo cane 🐾</p>
     </div>
     <div class="nav-bar">
-      <button class="nav-btn active" onclick="switchTab('tab-comandamenti', this)">
+      <button class="nav-btn active" type="button" onclick="switchTab('tab-comandamenti', this); document.getElementById('march-dialog').showModal()">
         <span class="icon">📜</span>
-        <span class="nav-label"><span>Leggi e impara</span><span>12 pillole</span></span>
+        <span class="nav-label"><span>MARCIA SCOUT</span><span>con Kalev</span></span>
       </button>
       <button class="nav-btn" onclick="switchTab('tab-mappa', this)">
         <span class="icon">🗺️</span>
@@ -830,6 +854,14 @@
     </div>
 
   </div>
+
+  <dialog id="march-dialog" class="march-dialog" aria-labelledby="march-title">
+    <button class="modal-close" type="button" aria-label="Chiudi" onclick="document.getElementById('march-dialog').close()">&times;</button>
+    <h2 id="march-title" class="card-title">MARCIA SCOUT con Kalev</h2>
+    <p>Inno di marcia, prologo al libro.</p>
+    <p><a href="Inno_Amici_di_Kalev.pdf" target="_blank" rel="noopener">Apri il PDF dell'inno</a> se non riesci a visualizzarlo qui.</p>
+    <iframe src="Inno_Amici_di_Kalev.pdf#view=FitH" title="Inno di marcia degli Amici di Kalev"></iframe>
+  </dialog>
 
   <!-- MODAL: Profilo Cane -->
   <div id="profile-modal" class="modal">
