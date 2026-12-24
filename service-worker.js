@@ -1,5 +1,5 @@
-const CACHE_NAME = 'dogapp-shell-v32';
-const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './Inno_Amici_di_Kalev.pdf', './icons/dogapp-qr.png', './icons/kalev-bottega.webp', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE_NAME = 'dogapp-shell-v33';
+const SHELL = ['./', './index.html', './bio.html', './legge.html', './volantino.html', './volantino-dogapp.pdf', './Inno_Amici_di_Kalev.pdf', './images/illustrazione_inno_batti_cinque.webp', './icons/dogapp-qr.png', './icons/kalev-bottega.webp', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
